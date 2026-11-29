@@ -24,7 +24,7 @@ One paragraph: what the product is about and how that shows up visually. (from v
 Families (with how they load), scale (name → size/line-height), weights in use, numeric style (tabular?), max line length.
 
 ## Colour
-Neutrals ramp, one accent, semantic (success / warning / danger / info), each as a named token with light and dark values.
+Neutrals ramp, one accent, semantic (success / warning / danger / info), each as a named token with light and dark values (dark derived per `visual-character` §5). Theme switching: system preference + manual toggle (§6).
 
 | Pair (fg on bg) | Theme | Ratio | Use | Passes |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Neutrals ramp, one accent, semantic (success / warning / danger / info), each as
 Base unit and scale, layout widths, gutters, density (compact / comfortable), section rhythm.
 
 ## Finish
-Radius scale, border widths and colours, elevation/shadow (or "none — we use borders"), motion durations and easing, texture.
+Radius scale, border widths and colours, elevation/shadow (or "none — we use borders"), texture. Motion: `--motion-fast / -base / -slow` durations, enter / exit / move easing, what animates and the reduced-motion fallback (`feedback-affordance` → Motion).
 
 ## Components
 For each shared component: variants, sizes, and states (default, hover, active, focus, disabled, loading, selected, error).
@@ -80,3 +80,24 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs" "#5f6b7a" "#fafaf9" "oklch(0.5
 - Which pairs to check: every text token on every surface it sits on, accent text and filled-button label, each semantic colour as text and as a fill, placeholder and disabled text (report it, even though disabled is exempt), input borders and focus rings against the page. Light **and** dark.
 - Record the printed ratio in the Colour table. If the script can't run (no Node), write *unverified* in the Ratio column — never an estimate.
 - `--require text` exits non-zero if any pair misses 4.5:1; `--json` for structured output.
+
+## 6. Themes — build both, verify both
+When DESIGN.md has dark values, dark mode is a feature and is held to the same bar as light.
+
+**Mechanics** (adapt to the project's token layer):
+```css
+:root { color-scheme: light; --surface: …; --text: …; }                 /* light values */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --surface: …; --text: …; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface: …; --text: …; }
+```
+- **Components use tokens only.** A hard-coded colour in a component is a dark-mode bug waiting to happen. Find them with `token-drift.mjs`.
+- **`color-scheme`** is set per theme, so form controls, scrollbars and the canvas follow.
+- **The toggle has three options: System · Light · Dark.** Store the choice (`localStorage` is fine) and apply it with a tiny inline script in `<head>` before first paint, so there's no white flash. "System" removes `data-theme`.
+- Tailwind: `darkMode: 'class'` (v3) or `@custom-variant dark` (v4) pointed at the same `data-theme` attribute. `dark:` variants reference tokens, not palette names.
+
+**Verify:**
+- Compute contrast for every pair in **both** themes (§5), and record both rows in the Colour table.
+- Render it: `node "${CLAUDE_PLUGIN_ROOT}/scripts/render-check.mjs" <url> --scheme dark` emulates `prefers-color-scheme: dark`, then compare screenshots with light. With a browser tool, toggle the theme and look. Check for surfaces that stay white, text that disappears, invisible borders and focus rings, white-boxed images, and a flash on load.
+- A dark value in DESIGN.md that the code never applies is drift. Say so rather than claiming dark mode exists.

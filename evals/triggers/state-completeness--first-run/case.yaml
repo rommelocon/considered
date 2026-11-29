@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-state-completeness--first-run
+description: First-run work reaches the first-run rules — via state-completeness, or via /ux-design (whose designer reads it).
+tags: [trigger, should-trigger, state-completeness]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "New Ledgerly accounts start completely empty and most people leave on day one. Design what a brand-new user sees the first time they sign in."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-state-completeness-or-ux-design
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)(state-completeness|ux-design)([^a-z-]|$)"
+    min: 1

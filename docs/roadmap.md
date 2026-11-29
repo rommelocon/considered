@@ -57,15 +57,15 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** dashboards, admin tables and reports are the most common AI-built screens and get the least guidance — only a mobile-table row in `responsive`.
 **Ships as:** a **Data Display** skill: table column order by rank, sort/filter/pagination conventions, number formatting and alignment, bulk actions with selection count, chart vs table choice, KPI tiles that say compared to what.
 
-### Theming & dark mode — `planned`
+### Theming & dark mode — `shipped`
 **Gap:** DESIGN.md asks for "light and dark values" but nothing explains how to derive dark from light, or checks that dark mode was actually built.
 **Ships as:** rules in `visual-character` and `design-system` for deriving a dark ramp (lift surfaces, don't invert; desaturate the accent), `prefers-color-scheme` plus a manual toggle, and a contrast check run on both themes.
 
-### Motion — `planned`
+### Motion — `shipped`
 **Gap:** "motion with a purpose" is one cell in a table. There's no duration scale, no easing guidance, no list of what should move.
 **Ships as:** a Motion section in `feedback-affordance` and DESIGN.md: a 3-step duration scale, enter vs exit easing, what animates (state change, spatial continuity) and what doesn't (page load decoration), reduced-motion fallbacks.
 
-### Onboarding & first-run — `planned`
+### Onboarding & first-run — `shipped`
 **Gap:** `state-completeness` covers an empty list, not an empty product. First-run is where most users leave.
 **Ships as:** rules for first-run screens: one setup step that gets to value, sample data vs blank slate, checklists that disappear, no product tour before the user has done anything.
 

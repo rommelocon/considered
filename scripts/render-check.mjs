@@ -2,7 +2,9 @@
 // render-check.mjs — render a page at phone and desktop widths, run layout-probe.js, screenshot.
 //
 //   node render-check.mjs <url | file> [--widths 360,375,1280] [--out <dir>] [--height 800] [--wait <ms>]
+//                         [--scheme light|dark]
 //
+// --scheme emulates prefers-color-scheme (default light); screenshots are named <width>-<scheme>.png.
 // Screenshots go to --out, or a fresh folder under the OS temp dir (never into the project).
 //
 // Use it when the session has no browser tool of its own. Needs Playwright: it is resolved from
@@ -25,12 +27,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 function usage(code, msg) {
   if (msg) process.stderr.write(`render-check: ${msg}\n`);
-  process.stderr.write('usage: render-check.mjs <url> [--widths 360,375,1280] [--out dir] [--height 800] [--wait ms]\n');
+  process.stderr.write('usage: render-check.mjs <url> [--widths 360,375,1280] [--out dir] [--height 800] [--wait ms] [--scheme light|dark]\n');
   process.exit(code);
 }
 
 function parseArgs(argv) {
-  const opts = { widths: [360, 375, 1280], out: null, height: 800, wait: 500 };
+  const opts = { widths: [360, 375, 1280], out: null, height: 800, wait: 500, scheme: 'light' };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -39,10 +41,12 @@ function parseArgs(argv) {
     else if (a === '--out') opts.out = val();
     else if (a === '--height') opts.height = Number(val());
     else if (a === '--wait') opts.wait = Number(val());
+    else if (a === '--scheme') opts.scheme = val();
     else if (a === '-h' || a === '--help') usage(0);
     else rest.push(a);
   }
   if (rest.length !== 1) usage(1, 'give exactly one URL');
+  if (!['light', 'dark'].includes(opts.scheme)) usage(1, '--scheme must be light or dark');
   if (opts.widths.some((w) => !Number.isInteger(w) || w < 200)) usage(1, '--widths must be whole numbers ≥ 200');
   let url = rest[0];
   if (!/^[a-z]+:\/\//i.test(url)) {
@@ -115,6 +119,7 @@ async function main() {
         deviceScaleFactor: mobile ? 2 : 1,
         isMobile: mobile,
         hasTouch: mobile,
+        colorScheme: opts.scheme,
       });
       const page = await context.newPage();
       try {
@@ -131,12 +136,12 @@ async function main() {
       }
       await page.waitForTimeout(opts.wait);
       const report = await page.evaluate(probe);
-      const screenshot = join(outDir, `${width}.png`);
+      const screenshot = join(outDir, `${width}-${opts.scheme}.png`);
       await page.screenshot({ path: screenshot, fullPage: true });
       await context.close();
       const holds = !report.pageOverflow && report.offenders.length === 0;
       if (!holds) failed = true;
-      results.push({ width, holds, screenshot, ...report });
+      results.push({ width, scheme: opts.scheme, holds, screenshot, ...report });
     }
   } finally {
     await browser.close().catch(() => {});

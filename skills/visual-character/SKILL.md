@@ -27,5 +27,15 @@ Then pick a reference outside software that shares that world (a field notebook,
 ## 4. The generic-AI-app tells (each one is a Polish finding)
 Centered hero with gradient text · three feature cards with icons in tinted circles · indigo/violet accent · `rounded-2xl` + soft shadow on every surface · Inter + gray-500 body · sparkles emoji · "Get started" + "Learn more" twins · every section the same height and padding.
 
-## 5. Output
+## 5. Derive the dark theme — don't invert
+Dark is a second set of values for the same tokens, chosen with the same care as light. It is never `filter: invert()`, and never light colours swapped end for end.
+- **Surfaces get lighter as they rise.** Base background is the darkest (not pure `#000`; a near-black tinted like the light neutrals, e.g. oklch L 0.16–0.20). Raised surfaces (cards, menus, dialogs) step *up* in lightness by ~0.03–0.05 L each. In the dark, elevation is lightness, because shadows barely show.
+- **Text isn't pure white:** body text at L ≈ 0.90–0.93, muted text at ≈ 0.70–0.75. Re-check both against every surface they sit on, since raised surfaces lower the contrast.
+- **Desaturate and lighten the accent.** Keep its hue, cut chroma by roughly a third, and raise lightness until accent text passes 4.5:1 on the base. A fully saturated accent vibrates on dark. A filled button may need a darker label than in light.
+- **Semantic colours** follow the accent rule: same hue, less chroma, lighter. A danger red that works on white usually fails on near-black.
+- **Borders** carry more of the separation work than shadows. Use a lighter hairline (L +0.08 over its surface) rather than a heavier shadow.
+- **Images and illustrations:** no white-boxed images. Use transparent assets or a surface-coloured plate, and dim large photos slightly (`filter: brightness(.9)`) when they dominate.
+- Keep the **character**. The dark theme is the same product at night, not a generic "dark mode".
+
+## 6. Output
 A **Character** paragraph and the token set for DESIGN.md (`design-system`), with light and dark values and contrast pairs computed with `scripts/contrast.mjs` (`design-system` §5 — never estimated). If a chosen accent or tinted neutral misses its threshold, adjust lightness until the script passes it, rather than reporting it close enough. Then — and only then — markup.

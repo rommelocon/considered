@@ -30,9 +30,38 @@ Pick by cost and reversibility:
 - **Every interactive element has a visible `:focus-visible` style** with ≥3:1 contrast. Keyboard, focus and screen-reader rules live in `accessibility`.
 - **States:** default, hover, active/pressed, focus, disabled, loading, selected — designed for each control type, recorded in DESIGN.md.
 
+## Motion
+Motion explains a change. It never decorates or delays.
+
+**What animates:**
+- **State change feedback:** press, toggle, a selection appearing, a saved checkmark.
+- **Spatial continuity:** a panel slides from the edge it lives on, a dialog grows from its trigger, a row collapses where it was deleted, a reordered item moves to its new place.
+- **Drawing attention to a change** the user didn't make: a new row highlights briefly, and a count ticks over.
+
+**What doesn't:** page-load entrances, content fading in on scroll, decorative loops, parallax, hover effects that move layout, and anything the user has to wait for before they can act.
+
+**Duration scale** (record it as tokens in DESIGN.md → Finish):
+| Token | Duration | For |
+|---|---|---|
+| `--motion-fast` | 100–150 ms | Press and hover states, toggles, small fades |
+| `--motion-base` | 200–250 ms | Dropdowns, tooltips, toasts, row expand/collapse |
+| `--motion-slow` | 300–400 ms | Dialogs, side panels, page-level transitions |
+Nothing in the UI takes longer than ~500 ms. Larger distances take longer, within the scale.
+
+**Easing:**
+- **Enter:** decelerate (`cubic-bezier(0, 0, 0.2, 1)`, ease-out). The thing arrives and settles.
+- **Exit:** accelerate (`cubic-bezier(0.4, 0, 1, 1)`, ease-in), and about 25 % shorter than its entrance. Leaving should get out of the way.
+- **Move on screen:** standard (`cubic-bezier(0.2, 0, 0, 1)`, ease-in-out). Linear only for progress and spinners.
+
+**Rules:**
+- Animate `transform` and `opacity`, not `width`/`height`/`top`/`left` (layout jank). Use `grid-template-rows: 0fr → 1fr` for height reveals.
+- Animations are **interruptible**: a second click reverses from where it is, and input is never blocked waiting for one to finish.
+- **Reduced motion** (`accessibility` §6): under `prefers-reduced-motion: reduce`, replace movement with an opacity fade at `--motion-fast`, or no transition. Keep the state change itself visible.
+
 ## Checks
 - [ ] Every control has a pressed state
 - [ ] No action can be triggered twice by double-click
 - [ ] Every destructive action has undo or a specific confirmation
 - [ ] Nothing static wears link or button styling
 - [ ] Focus is visible on every interactive element and moves sensibly after dialogs close
+- [ ] Motion only for state change, spatial continuity or attention; durations from the 3-step scale; reduced-motion fallback
