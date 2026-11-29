@@ -1,13 +1,13 @@
 ---
 description: A prioritized, actionable UX audit of a file, URL, or screenshot — issues ranked by severity, each tied to an element with a fix.
-argument-hint: "<file | URL | screenshot path>"
+argument-hint: "<file | URL | screenshot path> [--format json]"
 ---
 
 # /ux-audit
 
 **When:** on a screen already shipped, yours or anyone's.
 
-Target: `$ARGUMENTS`. If it is empty, ask for a file, URL or screenshot in one line and stop.
+Target: `$ARGUMENTS` without any `--format …` flag. If it is empty, ask for a file, URL or screenshot in one line and stop.
 
 ## Steps
 
@@ -48,3 +48,14 @@ Target: `$ARGUMENTS`. If it is empty, ask for a file, URL or screenshot in one l
 Severity: **Blocker** (someone can't finish the task or is harmed), **Major** (finishes with real friction or error risk), **Minor** (slows or confuses), **Polish** (looks unconsidered).
 
 Every finding names a **specific element** and a **fix you can apply**. "Improve hierarchy" is not a finding. Do not edit files — end by offering `/ux-fix <target>` to fix what you found.
+
+## `--format json` (for CI)
+When `$ARGUMENTS` contains `--format json`, do the same audit, but make your **final message only this JSON**: no prose and no code fence.
+```
+{"tool":"considered","command":"ux-audit","version":1,"target":"<target>",
+ "top3":[0,3,5],
+ "findings":[{"severity":"Blocker|Major|Minor|Polish","file":"path/or/url","line":88,
+   "lens":"…","element":"…","issue":"…","fix":"…"}],
+ "worksWell":["…"],"notVerifiable":["…"]}
+```
+`top3` holds indexes into `findings`. For a URL or screenshot with no source file, put the URL or the screenshot path in `file` and leave out `line`. `scripts/findings.mjs` converts this to SARIF or Markdown.

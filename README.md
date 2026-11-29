@@ -86,7 +86,7 @@ considered/
 ├── agents/           ux-designer
 ├── skills/           the 13 skills, one SKILL.md each
 ├── hooks/            hooks.json · guardrails.mjs (opt-in)
-├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · config.mjs · test/
+├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · config.mjs · findings.mjs · test/
 ├── evals/            trigger + command evals on a fixture app (see evals/README.md)
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page

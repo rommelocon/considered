@@ -1,6 +1,6 @@
 ---
 description: A UX pass on your current diff before merge — state gaps, hierarchy, affordance, copy. Must fix / should fix / nice to fix, with file and line.
-argument-hint: "[base branch or ref — defaults to the merge base with main]"
+argument-hint: "[base branch or ref] [--format json]"
 allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bash(git log:*), Bash(node:*), Read, Grep, Glob
 ---
 
@@ -12,7 +12,7 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 
 0. **Read the project's settings:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs"` prints `.claude/considered.json` with the defaults filled in: `review.base`, `review.block`, `ignore`. Mention any `problems` it reports in one line.
 
-1. **Get the diff.** Base = `$ARGUMENTS` if given, otherwise `review.base` from the settings, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
+1. **Get the diff.** Base = `$ARGUMENTS` without any `--format …` flag, if given, otherwise `review.base` from the settings, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
 
 2. **Drop ignored paths** (the settings' `ignore` globs: generated code, vendored UI kits), then **keep the UI files only:** components, pages, templates, styles, copy/i18n files (`.tsx .jsx .vue .svelte .astro .html .css .scss` and string files). If there are none, say "No UI in this diff" and stop.
 
@@ -52,3 +52,14 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 ```
 
 Bucket by severity (the `ux-auditor` scale): a finding is **Must fix** when its severity is in `review.block` (default: Blocker and Major, meaning a user gets stuck, loses data, can't use it with a keyboard or screen reader, a state is missing, or real error risk). The rest of Blocker/Major/Minor is **Should fix** (real friction, a token bypassed), and Polish is **Nice to fix**. If `review.block` is narrower (e.g. only Blocker), say so in the report's first line. If a section is empty, write "None." Don't edit files unless asked.
+
+## `--format json` (for CI)
+When `$ARGUMENTS` contains `--format json`, do the same review, but make your **final message only this JSON**: no prose and no code fence.
+```
+{"tool":"considered","command":"ux-review","version":1,"base":"<base>",
+ "findings":[{"severity":"Blocker|Major|Minor|Polish","bucket":"must-fix|should-fix|nice-to-fix|pre-existing",
+   "file":"path/from/repo/root","line":42,"lens":"states|hierarchy|feedback|forms|navigation|data|copy|accessibility|responsive|design-system",
+   "element":"…","issue":"…","fix":"…"}],
+ "notVerifiable":["…"]}
+```
+Use repo-relative paths and the line in the **new** version of the file. Every finding needs severity, file, issue and fix. CI validates the JSON with `scripts/findings.mjs` and fails the run if it's malformed. CI turns this into SARIF or a pull request review with `scripts/findings.mjs --to sarif|github-review` (see `docs/examples/ux-review.yml`).

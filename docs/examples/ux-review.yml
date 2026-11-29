@@ -1,0 +1,69 @@
+# Sample workflow: run /ux-review on every pull request.
+#   - inline annotations through GitHub code scanning (SARIF)
+#   - a pull request review with inline comments for must-fix and should-fix findings
+#   - a failing check when anything is must fix (severities from .claude/considered.json → review.block)
+#
+# Copy to .github/workflows/ux-review.yml in your project and add an ANTHROPIC_API_KEY secret.
+
+name: ux-review
+
+on:
+  pull_request:
+    paths: ['**/*.tsx', '**/*.jsx', '**/*.vue', '**/*.svelte', '**/*.astro', '**/*.html', '**/*.css', '**/*.scss']
+
+permissions:
+  contents: read
+  pull-requests: write     # post the review
+  security-events: write   # upload SARIF
+
+jobs:
+  ux-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # /ux-review needs the merge base
+
+      - uses: actions/checkout@v4
+        with:
+          repository: rommelocon/considered
+          path: .considered-plugin
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm i -g @anthropic-ai/claude-code
+
+      - name: Review the diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude -p "/considered:ux-review origin/${{ github.base_ref }} --format json" \
+            --plugin-dir .considered-plugin \
+            --output-format json \
+            --allowedTools "Bash(git diff:*)" "Bash(git merge-base:*)" "Bash(git status:*)" "Bash(git log:*)" "Bash(node:*)" Read Grep Glob Skill \
+            > claude-output.json
+          jq -r '.result' claude-output.json > findings.json
+          node .considered-plugin/scripts/findings.mjs findings.json > /dev/null   # fails the step on malformed output
+
+      - name: Upload annotations (SARIF)
+        run: node .considered-plugin/scripts/findings.mjs findings.json --to sarif > ux-review.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ux-review.sarif
+          category: considered-ux-review
+
+      - name: Post the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub rejects a review whose inline comment points outside the diff; fall back to a summary comment.
+          node .considered-plugin/scripts/findings.mjs findings.json --to github-review \
+            | gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews" --input - \
+          || node .considered-plugin/scripts/findings.mjs findings.json --to markdown \
+            | gh pr comment "${{ github.event.pull_request.number }}" --body-file -
+
+      - name: Fail on must fix
+        run: node .considered-plugin/scripts/findings.mjs findings.json --fail-on-must-fix --to markdown >> "$GITHUB_STEP_SUMMARY"

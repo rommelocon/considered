@@ -76,6 +76,7 @@ Skills: `ux-auditor` (audit, then fix mode), plus the lenses it pulls in, `desig
 - Reports only what the diff adds or makes worse, as **must fix / should fix / nice to fix** with `path:line`; older problems go in a short *Pre-existing* list.
 - When the diff touches layout and the screen can be rendered, runs the rendered check at 360, 375 and 1280 px. Overflow or a clipped figure that the diff introduces is a must fix.
 - Tools: `git diff/merge-base/status/log`, `node` (for the bundled contrast and render scripts), `Read`, `Grep`, `Glob`. Edits nothing unless asked.
+- **`--format json`** (also on `/ux-audit`): the final message is only a findings JSON. `scripts/findings.mjs` validates it and converts it to SARIF (code-scanning annotations), a GitHub pull request review with inline must/should-fix comments, or Markdown, and `--fail-on-must-fix` exits 2. A ready-to-copy workflow is in [`docs/examples/ux-review.yml`](examples/ux-review.yml).
 
 ### `/ux-flow <flow | starting route>`
 **When:** a task spans several screens, such as sign-up, checkout or onboarding.
@@ -169,7 +170,7 @@ Optional `.claude/considered.json` (see the README for the table). `scripts/conf
 
 - **Trigger evals:** 28 cases, a should-load and a should-not-load prompt for each of the 13 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
 - **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design`, `/ux-flow` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
-- **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render, token-drift and config scripts and the guardrail hook.
+- **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render, token-drift, config and findings scripts and the guardrail hook.
 - **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
 
 ---

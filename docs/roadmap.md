@@ -77,7 +77,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** skills only apply when Claude remembers to load them. A hard-coded `#3b82f6` written mid-session is caught at review, not when it's typed.
 **Ships as:** opt-in plugin hooks: a `SessionStart` hook that loads DESIGN.md into context when it exists, and a `PostToolUse` hook on edits to UI files that flags raw hex colours, framework palette classes (`gray-*`, `blue-500`) and font stacks not in DESIGN.md.
 
-### CI and pull request output — `planned`
+### CI and pull request output — `shipped`
 **Gap:** `/ux-review` output lives in the terminal. Teams want it on the pull request.
 **Ships as:** `--format json` and `--format sarif` on `/ux-review` and `/ux-audit`, and a sample GitHub Actions workflow that posts must-fix findings as inline review comments and fails the check on any must fix.
 
