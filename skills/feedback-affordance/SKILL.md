@@ -27,7 +27,7 @@ Pick by cost and reversibility:
 - **Non-clickable doesn't:** no hover effect, pointer cursor or link colour on static text and cards that aren't links. If a whole card is clickable, make it one link with a clear target, not nested interactive elements.
 - **Disabled has a reason:** tooltip or helper text saying why and how to enable it. Prefer showing an enabled control that explains on use.
 - **Icon-only controls** have an accessible name and, for anything not universal, a visible label or tooltip.
-- **Every interactive element has a visible `:focus-visible` style** with ≥3:1 contrast.
+- **Every interactive element has a visible `:focus-visible` style** with ≥3:1 contrast. Keyboard, focus and screen-reader rules live in `accessibility`.
 - **States:** default, hover, active/pressed, focus, disabled, loading, selected — designed for each control type, recorded in DESIGN.md.
 
 ## Checks

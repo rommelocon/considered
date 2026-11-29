@@ -16,7 +16,7 @@ Two modes. Default is **audit** unless the user says fix.
    - Feedback & affordance — `feedback-affordance`
    - Responsive — `responsive`
    - Visual decisions vs defaults — `visual-character`, `design-system`
-   - Accessibility — names, roles, heading order, focus, contrast (computed with `scripts/contrast.mjs`, `design-system` §5 — a contrast finding states the printed ratio), target size, motion
+   - Accessibility — `accessibility` (structure, names, keyboard and focus, announcements, contrast computed with `scripts/contrast.mjs` — a contrast finding states the printed ratio, motion, target size)
    - Copy — labels describe outcomes, errors explain recovery, consistent terms
 3. Every finding has: **severity**, **element** (selector, `file:line`, or a description precise enough to find it in the screenshot), **issue** (what goes wrong for whom), **fix** (concrete and applicable — a value, a component, a sentence of copy).
 4. Rank by severity, then by how many users hit it. Pull the three highest-impact fixes into **Top 3**.

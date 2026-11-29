@@ -21,7 +21,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `responsive` says "test at 360 px and 375 px" and `/restyle` says "the layout still holds at 375 px", but neither renders anything. Overflow and clipped numbers are only guessed from source.
 **Ships as:** when a browser tool is available, `/restyle`, `/ux-audit <url>` and `/ux-review` open the page at 360, 375 and 1280 px, check `scrollWidth > clientWidth`, and attach screenshots. When none is available, the report says so under *Not verifiable*.
 
-### Accessibility as its own skill — `planned`
+### Accessibility as its own skill — `shipped`
 **Gap:** accessibility is one bullet line inside `ux-auditor`, `ux-review` and `ux-designer` — names, roles, focus, contrast, target size — with no rules behind it. It's the only Blocker category without a skill.
 **Ships as:** an **Accessibility** skill: landmarks, heading outline, accessible names, ARIA only where native HTML can't, focus order and focus return after dialogs, keyboard traps, `prefers-reduced-motion`, live regions for async results, WCAG 2.2 target size (2.5.8). The other skills point at it instead of repeating a line.
 

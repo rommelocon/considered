@@ -17,7 +17,8 @@ Work through these skills in order, and let each one constrain the next:
 4. `state-completeness` — every state, not just the happy path.
 5. `feedback-affordance` — what responds, how fast, what needs confirmation.
 6. `responsive` — what changes under 640 px.
-7. `design-system` — every visual value points at a DESIGN.md token. If a token is missing, say so under open questions; don't make one up.
+7. `accessibility` — landmarks, heading outline, names for icon-only controls, focus path through every state, what gets announced.
+8. `design-system` — every visual value points at a DESIGN.md token. If a token is missing, say so under open questions; don't make one up.
 
 ## Output — return exactly this
 
@@ -41,7 +42,8 @@ Primary: …   Secondary: …   Tertiary: …
 
 ## Accessibility
 - Landmarks and heading order
-- Focus order and where focus goes after each action
+- Focus order and where focus goes after each action (dialog open/close, delete, route change)
+- Live-region announcements for async results and errors
 - Accessible names for icon-only controls
 - Contrast pairs to check (fg token on bg token; ratios get computed with `scripts/contrast.mjs` at build time — don't estimate them here)
 - Target sizes
