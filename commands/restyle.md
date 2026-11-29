@@ -35,6 +35,8 @@ Target: `$ARGUMENTS` (if empty, find the main UI entry points in this project an
 5. **Check** contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) by running `node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs"` on every changed pair, light and dark (`design-system` §5) — report the printed ratios, never estimates. Also check that focus rings are still visible.
 
 6. **Render it** at 360, 375 and 1280 px, before and after your changes, using the `responsive` *Rendered check*. A restyle that adds overflow or clips a number isn't finished, so fix it before you hand back. If nothing can render the page, say so under *Not verifiable* rather than claiming it holds.
+   - **Capture "before" before the first edit.** With `render-check.mjs`, use `--out <tmp>/before` before step 4 and `--out <tmp>/after` after it. Add `--scheme dark` runs when DESIGN.md has dark values. With a browser tool, take the same shots at the same widths and scroll position.
+   - Pair them by width (and theme) in the hand-back so a reviewer sees the change instead of imagining it from the token table. Where the tool can show images, show them side by side; otherwise list the paths.
 
 ## Hand back
 
@@ -50,8 +52,10 @@ Target: `$ARGUMENTS` (if empty, find the main UI entry points in this project an
 - ...
 ## How to see it
 <the command or route to view it>
-## Rendered (360 / 375 / 1280 px)
-| Width | Holds? | Offenders / clipped | Screenshot |
+## Before / after (rendered)
+| Width | Theme | Before | After | Holds? | Offenders / clipped |
+|---|---|---|---|---|---|
+| 360 | light | before/360-light.png | after/360-light.png | yes | — |
 ## Not verifiable
 - <what couldn't be rendered or checked, and why>; write "None." if everything was checked
 ```

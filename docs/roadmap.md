@@ -81,7 +81,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `/ux-review` output lives in the terminal. Teams want it on the pull request.
 **Ships as:** `--format json` and `--format sarif` on `/ux-review` and `/ux-audit`, and a sample GitHub Actions workflow that posts must-fix findings as inline review comments and fails the check on any must fix.
 
-### Before / after visual diff — `planned`
+### Before / after visual diff — `shipped`
 **Gap:** `/restyle` hands back a table of values. A reviewer has to imagine what changed.
 **Ships as:** paired screenshots at mobile and desktop width, before and after, when a browser tool is available.
 

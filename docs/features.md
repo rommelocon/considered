@@ -23,9 +23,9 @@ Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md)
 - Makes sure `DESIGN.md` exists and is complete; writes one from existing tokens plus a visual-character direction if there is none, and shows it before applying.
 - Replaces every default with a DESIGN.md token, centralised in the project's token layer (CSS custom properties, Tailwind theme, etc.). Checks every named font actually loads.
 - Checks contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) with the bundled `scripts/contrast.mjs` and reports computed ratios, light and dark; also visible focus rings.
-- Renders the page at 360, 375 and 1280 px, before and after, using a browser tool or `scripts/render-check.mjs`. It measures overflow, clipped text and numbers, small targets and small inputs with `scripts/layout-probe.js`, and attaches screenshots. When nothing can render the page, the hand-back says so under *Not verifiable*.
+- Renders the page at 360, 375 and 1280 px, before and after, using a browser tool or `scripts/render-check.mjs`. It measures overflow, clipped text and numbers, small targets and small inputs with `scripts/layout-probe.js`, and hands back **paired before / after screenshots** per width (and per theme when DESIGN.md has dark values). When nothing can render the page, the hand-back says so under *Not verifiable*.
 - **Presentation only.** Logic, data flow, props, routes, DOM order and copy meaning stay untouched; anything structural goes under *Out of scope*.
-- Hands back: before → after table per axis, files changed, out of scope, how to see it.
+- Hands back: before → after table per axis, computed contrast, files changed, out of scope, how to see it, before / after screenshots, not verifiable.
 - With no argument, finds the main UI entry points and confirms scope in one line first.
 
 Skills: `design-system`, `visual-character`, `responsive`.
