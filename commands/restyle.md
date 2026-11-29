@@ -1,0 +1,49 @@
+---
+description: Diagnose an existing UI axis by axis, apply DESIGN.md, hand back a before/after. Logic and structure stay untouched.
+argument-hint: "[file, folder, or route — defaults to the UI in the current project]"
+---
+
+# /restyle
+
+**When:** the UI works but looks like every other AI-built app.
+
+Target: `$ARGUMENTS` (if empty, find the main UI entry points in this project and confirm the scope in one line before touching anything).
+
+## Contract
+- You change **presentation only**: tokens, class names, style values, font loading, spacing, surface treatment.
+- You do **not** change logic, data flow, component structure, props, routes, copy meaning, or DOM order. If a fix would need a structural change, list it under "Out of scope" instead of making it.
+
+## Steps
+
+1. **Load skills:** `design-system`, `visual-character`, `responsive`.
+
+2. **Diagnose axis by axis.** Read the target and fill this table. For every row, decide whether the current value is a **Decision** (chosen for this product, consistent, named as a token) or a **Default** (framework palette, system font stack, Tailwind `gray-*`/`blue-500`, `rounded-lg shadow-md` everywhere, spacing picked per element).
+
+   | Axis | What's there now | Decision or default | Evidence (file:line) |
+   |---|---|---|---|
+   | Type: families, scale, weights, line length | | | |
+   | Colour: neutrals, accent, semantic, contrast | | | |
+   | Space: scale, rhythm, density, alignment | | | |
+   | Finish: radius, borders, shadow, motion, texture | | | |
+
+   End with one sentence: *"This reads as \_\_\_ because \_\_\_."*
+
+3. **Make sure DESIGN.md exists and is complete** (the `design-system` skill). If there is none, write one from the tokens already in the codebase plus the `visual-character` direction, and show it before applying. If one exists, follow it — do not invent a new direction over it.
+
+4. **Apply.** Replace every *Default* row with the DESIGN.md token. Centralise values as tokens (CSS custom properties, Tailwind theme, or the project's existing token layer) rather than hard-coding. Make sure every font you name actually loads.
+
+5. **Check** contrast (text ≥ 4.5:1, large text and UI ≥ 3:1), focus rings are still visible, and the layout still holds at 375 px.
+
+## Hand back
+
+```
+## Before → After
+| Axis | Before | After | Token |
+...
+## Files changed
+- path — what changed (presentation only)
+## Out of scope (needs a structural change)
+- ...
+## How to see it
+<the command or route to view it; screenshots if a browser tool is available>
+```

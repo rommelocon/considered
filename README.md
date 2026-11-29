@@ -1,0 +1,75 @@
+<p align="center"><img src="assets/mark.svg" width="64" alt=""></p>
+
+<h1 align="center">Considered</h1>
+<p align="center"><b>4 commands you type. 9 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
+
+---
+
+## The 4 commands
+
+| Command | What it does | When |
+|---|---|---|
+| **`/restyle`** | Reads the screen axis by axis (type, colour, space, finish) and says what's a decision and what's a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after. Logic and structure stay untouched. | The UI works but looks like every other AI-built app. |
+| **`/ux-audit <file\|url\|screenshot>`** | Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. | On a screen already shipped, yours or anyone's. |
+| **`/ux-design <feature>`** | Asks who the screen is for and what can go wrong, but only if your project doesn't already say. Then gives you a wireframe, the component spec, every state the screen can be in, and the accessibility callouts, via the `ux-designer` sub-agent. No code until you say go. | Before you build a new screen or feature. |
+| **`/ux-review [base]`** | Reads the UI files in your diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line. | On your diff, before you merge it. |
+
+## The 9 skills underneath
+
+The commands run them on demand. Claude also loads them by itself whenever it touches UI.
+
+1. **Intent Discovery.** Forces the who / what / worst-case questions before a single line of UI is written.
+2. **Information Hierarchy.** Ranks actions primary / secondary / tertiary and enforces scanning patterns and density.
+3. **State Completeness.** Loading, empty, error, success, plus partial and offline where they apply.
+4. **Form UX.** Field grouping, label placement, validation strategy, smart defaults, progressive disclosure.
+5. **Feedback & Affordance.** Feedback under 100 ms, confirmation on destructive actions, clickable looks clickable.
+6. **UX Auditor.** "Audit" returns a severity-ranked fix list; "fix" returns the fixed code with the findings it addresses.
+7. **Design System.** Makes sure DESIGN.md exists and is complete before the first screen, then every screen and session follows it.
+8. **Visual Character.** A look taken from what your product is about, with a font that actually loads. Decided as tokens before the markup, never the framework palette.
+9. **Responsive.** What tables, amounts, inputs, touch targets and bottom bars become under 640 px.
+
+## Install
+
+From GitHub:
+
+```bash
+/plugin marketplace add rommelocon/considered
+/plugin install considered@considered
+```
+
+From a local clone, use `./considered` in place of `rommelocon/considered`.
+
+Or for one session without installing:
+
+```bash
+claude --plugin-dir ./considered
+```
+
+Commands work as `/restyle` or, if another plugin uses the same name, `/considered:restyle`.
+
+## Layout
+
+```
+considered/
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── marketplace.json
+├── commands/         restyle · ux-audit · ux-design · ux-review
+├── agents/           ux-designer
+├── skills/           the 9 skills, one SKILL.md each
+├── assets/           mark.svg · icon.svg
+├── site/             landing page
+├── BRAND.md
+└── README.md
+```
+
+## Severity, everywhere
+
+| Audit | Review | Means |
+|---|---|---|
+| Blocker | Must fix | Can't finish, data loss, inaccessible |
+| Major | Must / Should fix | Real friction or error risk, missing state |
+| Minor | Should fix | Slows or confuses |
+| Polish | Nice to fix | Works, but reads as a default |
+
+MIT licensed.

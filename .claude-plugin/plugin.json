@@ -1,0 +1,21 @@
+{
+  "name": "considered",
+  "version": "1.0.0",
+  "description": "UX that was decided, not defaulted. 4 commands you type, 9 skills that decide.",
+  "author": {
+    "name": "Considered"
+  },
+  "homepage": "https://github.com/rommelocon/considered",
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "ui",
+    "design-system",
+    "accessibility",
+    "audit",
+    "review",
+    "restyle",
+    "design.md"
+  ],
+  "icon": "assets/icon.svg"
+}

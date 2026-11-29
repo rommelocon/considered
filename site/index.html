@@ -1,0 +1,389 @@
+<title>Considered</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a design review printed out and marked up in red pen. One column of argument, specimens in the margin, annotations as the only ornament. */
+:root{
+  --paper:#F3EEE4; --paper-2:#E9E2D5; --ink:#1B1814; --muted:#6B6358; --rule:#CFC6B6; --signal:#D2451E; --signal-ink:#FFF8F2;
+  --spec-bg:#FFFFFF; --spec-fg:#111827; --spec-muted:#6B7280; --spec-a:#6366F1; --spec-b:#A855F7;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --text:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15130F; --paper-2:#1F1C17; --ink:#EEE8DD; --muted:#A39A8C; --rule:#3A352D; --signal:#F0643A; --signal-ink:#1A0D07;
+  --spec-bg:#1F2937; --spec-fg:#F9FAFB; --spec-muted:#9CA3AF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15130F; --paper-2:#1F1C17; --ink:#EEE8DD; --muted:#A39A8C; --rule:#3A352D; --signal:#F0643A; --signal-ink:#1A0D07;
+  --spec-bg:#1F2937; --spec-fg:#F9FAFB; --spec-muted:#9CA3AF; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);letter-spacing:.003em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;font-optical-sizing:auto}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.88em}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:22px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:20px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:72px 64px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:20px}
+.kicker b{color:var(--signal);font-weight:500}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--signal)}
+.lede{margin-top:24px;max-width:34em;font-size:19px;color:var(--muted)}
+.lede strong{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px var(--text);text-decoration:none;cursor:pointer;border-radius:2px;transition:transform .08s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:not(.primary):hover{background:var(--paper-2)}
+
+/* specimen */
+.desk{position:relative}
+.sheet{position:relative;background:var(--paper-2);border:1px solid var(--rule);padding:40px 28px 28px}
+.sheet-label{position:absolute;top:10px;left:14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.spec{position:relative;transition:all .35s ease}
+.spec .card{background:var(--spec-bg);color:var(--spec-fg);border-radius:20px;box-shadow:0 10px 30px rgba(17,24,39,.12);padding:28px;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;transition:all .35s ease}
+.spec .card h4{margin:6px 0 8px;font-size:26px;font-weight:800;background:linear-gradient(90deg,var(--spec-a),var(--spec-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec .card .sp{font-size:22px}
+.spec .card p{color:var(--spec-muted);font-size:14px}
+.spec .card .row{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.spec .card .b1,.spec .card .b2{border-radius:12px;padding:10px 16px;font-size:14px;font-weight:600}
+.spec .card .b1{background:linear-gradient(90deg,var(--spec-a),var(--spec-b));color:#fff}
+.spec .card .b2{border:1px solid var(--spec-muted);color:var(--spec-fg)}
+.spec .card .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.spec .card .feat span{border-radius:12px;background:rgba(99,102,241,.1);padding:10px 4px;font-size:12px;color:var(--spec-muted)}
+/* after: the decided version */
+.spec.after .card{background:var(--paper);color:var(--ink);border-radius:0;box-shadow:none;border:1px solid var(--ink);text-align:left;font-family:var(--text)}
+.spec.after .card h4{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;background:none;color:var(--ink)}
+.spec.after .card .sp{display:none}
+.spec.after .card p{color:var(--muted);font-size:15px}
+.spec.after .card .row{justify-content:flex-start}
+.spec.after .card .b1{background:var(--signal);color:var(--signal-ink);border-radius:2px}
+.spec.after .card .b2{border:0;padding-inline:4px;color:var(--ink);border-radius:0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.spec.after .card .feat{grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+.spec.after .card .feat span{background:none;border-radius:0;text-align:left;padding:8px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);color:var(--muted)}
+
+.notes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;font-family:var(--mono);font-size:13px}
+.notes li{display:flex;gap:10px;align-items:baseline}
+.notes .tag{flex:none;font-size:11px;padding:1px 6px;border:1px solid currentColor;border-radius:2px;text-transform:uppercase;letter-spacing:.04em}
+.notes .def{color:var(--signal)}
+.notes .dec{color:var(--ink)}
+.notes .what{color:var(--muted)}
+.ink-ring{position:absolute;inset:-10px;pointer-events:none;overflow:visible;width:calc(100% + 20px);height:calc(100% + 20px)}
+.ink-ring path{fill:none;stroke:var(--signal);stroke-width:2.2;stroke-linecap:round;transition:opacity .3s}
+.spec.after .ink-ring path{opacity:0}
+.toggle{display:flex;gap:0;margin-top:20px;border:1px solid var(--ink);width:max-content;max-width:100%}
+.toggle button{min-height:40px;padding-inline:16px;border:0;background:transparent;color:var(--ink);font:500 13px var(--mono);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);max-width:36em;align-self:end}
+.margin{font-family:var(--mono);font-size:12px;color:var(--signal);margin-bottom:10px}
+
+/* commands */
+.cmds{display:grid;gap:0;border-top:1px solid var(--ink)}
+.cmd{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:32px;border-bottom:1px solid var(--rule)}
+.cmd-name{font-family:var(--mono);font-size:22px;font-weight:500}
+.cmd-name span{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-top:4px}
+.cmd .what{max-width:34em}
+.cmd .when{margin-top:14px;font-size:15px;color:var(--muted)}
+.cmd .when b{font-weight:500;color:var(--signal);font-family:var(--mono);font-size:12px;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.out{background:var(--paper-2);border:1px solid var(--rule);padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre;color:var(--ink);margin:0}
+.out .h{color:var(--muted)}
+.out .s{color:var(--signal)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.skill{padding:24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.skill h3{font-size:22px;line-height:1.2}
+.skill code{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.skill p{margin-top:12px;font-size:15px;color:var(--muted)}
+.auto{margin-top:20px;font-size:15px;color:var(--muted)}
+
+/* severity */
+.tbl{overflow-x:auto;border-top:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-family:var(--display);font-size:20px;white-space:nowrap}
+.pip{display:inline-block;width:10px;height:10px;margin-right:10px;vertical-align:1px;border:1.5px solid var(--signal)}
+.pip.f{background:var(--signal)}
+.pip.h{background:linear-gradient(90deg,var(--signal) 50%,transparent 50%)}
+
+/* install */
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.term{border:1px solid var(--ink);background:var(--paper)}
+.term-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font:500 12px var(--mono);color:var(--muted)}
+.term pre{margin:0;padding:16px 14px;font:13.5px/1.7 var(--mono);overflow-x:auto}
+.term pre .p{color:var(--signal);user-select:none}
+.copy{min-height:32px;padding-inline:10px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:500 12px var(--mono);cursor:pointer;border-radius:2px}
+.copy:hover{border-color:var(--ink)}
+
+footer{border-top:1px solid var(--rule);padding-block:32px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
+footer .brand{font-size:18px;color:var(--ink)}
+footer .brand svg{width:20px;height:20px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:48px}
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:12px}
+  .cmd{grid-template-columns:minmax(0,1fr);gap:16px}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .install{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .sheet{padding:36px 16px 18px}
+  .spec .card{padding:20px}
+  section{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="24" r="8" fill="var(--signal)"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Considered, home"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+    <nav aria-label="Sections">
+      <a href="#commands">Commands</a><a href="#skills">Skills</a><a href="#severity">Severity</a><a href="#install">Install</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="kicker">A Claude Code plugin · <b>decided, not defaulted</b></p>
+        <h1>4 commands you type. 9 skills that <em>decide.</em></h1>
+        <p class="lede">AI-built apps look alike because nobody decided anything. Considered asks who a screen is for before it's written, designs every state before it ships, and checks the diff before merge. <strong>Every decision goes into DESIGN.md</strong>, so the next session follows it too.</p>
+        <div class="cta">
+          <a class="btn primary" href="#install">Install the plugin</a>
+          <a class="btn" href="#commands">See the commands</a>
+        </div>
+      </div>
+
+      <div class="desk">
+        <div class="sheet">
+          <span class="sheet-label" id="sheet-label">/restyle · before</span>
+          <div class="spec" id="spec">
+            <svg class="ink-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M6 4 C 30 1, 72 0, 95 5 C 99 30, 100 70, 96 95 C 70 99, 30 100, 4 96 C 0 70, 1 30, 8 3"/>
+            </svg>
+            <div class="card">
+              <div class="sp" aria-hidden="true">✨</div>
+              <h4>Supercharge your workflow</h4>
+              <p>The all-in-one platform that helps teams do more, effortlessly.</p>
+              <div class="row"><span class="b1">Get started</span><span class="b2">Learn more</span></div>
+              <div class="feat"><span>Fast</span><span>Secure</span><span>Scalable</span></div>
+            </div>
+          </div>
+          <ul class="notes" id="notes" aria-live="polite"></ul>
+          <div class="toggle" role="group" aria-label="Show the specimen before or after /restyle">
+            <button type="button" id="t-before" aria-pressed="true">Before</button>
+            <button type="button" id="t-after" aria-pressed="false">After</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="commands" aria-labelledby="h-commands">
+      <div class="sec-head">
+        <div><p class="margin">The 4 commands</p><h2 id="h-commands">You type these.</h2></div>
+        <p>Each one runs the skills it needs and returns a report in the same shape every time, so you can read it fast and act on it.</p>
+      </div>
+      <div class="cmds">
+        <article class="cmd">
+          <div class="cmd-name">/restyle<span>[file · folder · route]</span></div>
+          <div>
+            <p class="what">Reads the screen axis by axis (type, colour, space, finish) and says what is a decision and what is a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after. Logic and structure stay untouched.</p>
+            <p class="when"><b>When</b>The UI works but looks like every other AI-built app.</p>
+          </div>
+<pre class="out"><span class="h">| Axis   | Before          | After        |</span>
+| Type   | <span class="s">system-ui</span>       | Fraunces/IS  |
+| Colour | <span class="s">indigo-500</span>      | signal       |
+| Space  | <span class="s">p-4 everywhere</span>  | 4/8/16/32    |
+| Finish | <span class="s">rounded-2xl</span>     | 2px, rules   |
+<span class="h">Out of scope: none</span></pre>
+        </article>
+
+        <article class="cmd">
+          <div class="cmd-name">/ux-audit<span>&lt;file · URL · screenshot&gt;</span></div>
+          <div>
+            <p class="what">A prioritized, actionable audit. Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works.</p>
+            <p class="when"><b>When</b>On a screen already shipped, yours or anyone's.</p>
+          </div>
+<pre class="out"><span class="h">## Top 3</span>
+1 <span class="s">Blocker</span> "Pay now" fires twice
+  checkout.tsx:88 → disable on submit
+2 <span class="s">Major</span>   no empty state on orders
+3 <span class="s">Major</span>   errors clear the card form
+<span class="h">## What already works</span>
+- one primary action per step</pre>
+        </article>
+
+        <article class="cmd">
+          <div class="cmd-name">/ux-design<span>&lt;feature&gt;</span></div>
+          <div>
+            <p class="what">Wireframe and spec before you implement, via the ux-designer sub-agent. It asks who the screen is for and what can go wrong, only when your project doesn't already say. You get a wireframe, the component spec, every state and the accessibility callouts. No code until you say go.</p>
+            <p class="when"><b>When</b>Before you build a new screen or feature.</p>
+          </div>
+<pre class="out">┌ Timesheets · week 48 ──────┐
+│ Ana R.   38.5h   [Approve] │
+│ Ben T.   41.0h ⚠ [Review]  │
+├────────────────────────────┤
+│        [<span class="s">Approve all 12</span>]     │
+└────────────────────────────┘
+<span class="h">States: loading empty error partial</span>
+<span class="h">Say go to implement.</span></pre>
+        </article>
+
+        <article class="cmd">
+          <div class="cmd-name">/ux-review<span>[base ref]</span></div>
+          <div>
+            <p class="what">A UX pass on your current diff before merge. It reads the UI files in the diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line.</p>
+            <p class="when"><b>When</b>On your diff, before you merge it.</p>
+          </div>
+<pre class="out"><span class="h">## Must fix</span>
+- <span class="s">InviteForm.tsx:42</span> no error state
+<span class="h">## Should fix</span>
+- Modal.tsx:17 #6366f1 bypasses token
+<span class="h">## Nice to fix</span>
+- "Submit" → "Send invite"</pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="h-skills">
+      <div class="sec-head">
+        <div><p class="margin">The 9 skills underneath</p><h2 id="h-skills">These decide.</h2></div>
+        <p>The commands run them on demand. Claude also loads them by itself whenever it touches UI, so the rules apply even when you don't type a command.</p>
+      </div>
+      <div class="skills">
+        <div class="skill"><h3>Intent Discovery</h3><code>intent-discovery</code><p>Forces the who / what / worst-case questions before a single line of UI is written.</p></div>
+        <div class="skill"><h3>Information Hierarchy</h3><code>information-hierarchy</code><p>Ranks actions primary / secondary / tertiary and enforces scanning patterns and density.</p></div>
+        <div class="skill"><h3>State Completeness</h3><code>state-completeness</code><p>Loading, empty, error, success, plus partial and offline where they apply.</p></div>
+        <div class="skill"><h3>Form UX</h3><code>form-ux</code><p>Field grouping, label placement, validation strategy, smart defaults, progressive disclosure.</p></div>
+        <div class="skill"><h3>Feedback &amp; Affordance</h3><code>feedback-affordance</code><p>Feedback under 100 ms, confirmation on destructive actions, clickable looks clickable.</p></div>
+        <div class="skill"><h3>UX Auditor</h3><code>ux-auditor</code><p>“Audit” returns a severity-ranked fix list. “Fix” returns the fixed code with the findings it addresses.</p></div>
+        <div class="skill"><h3>Design System</h3><code>design-system</code><p>Makes sure DESIGN.md exists and is complete before the first screen, then every screen and session follows it.</p></div>
+        <div class="skill"><h3>Visual Character</h3><code>visual-character</code><p>A look taken from what your product is about, with a font that actually loads. Tokens before markup, never the framework palette.</p></div>
+        <div class="skill"><h3>Responsive</h3><code>responsive</code><p>What tables, amounts, inputs, touch targets and bottom bars become under 640 px.</p></div>
+      </div>
+    </section>
+
+    <section id="severity" aria-labelledby="h-sev">
+      <div class="sec-head">
+        <div><p class="margin">One scale, everywhere</p><h2 id="h-sev">How bad is it?</h2></div>
+        <p>Audits use four levels. Reviews fold them into three buckets you can act on before merge.</p>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Audit</th><th scope="col">Review</th><th scope="col">Means</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pip f" aria-hidden="true"></span>Blocker</td><td>Must fix</td><td>Someone can't finish the task, loses data, or can't use it with a keyboard or screen reader.</td></tr>
+            <tr><td><span class="pip f" aria-hidden="true"></span>Major</td><td>Must / should fix</td><td>Finishes with real friction or error risk. A state is missing.</td></tr>
+            <tr><td><span class="pip h" aria-hidden="true"></span>Minor</td><td>Should fix</td><td>Slows people down or confuses them.</td></tr>
+            <tr><td><span class="pip" aria-hidden="true"></span>Polish</td><td>Nice to fix</td><td>Works, but reads as a default.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="h-install">
+      <div class="sec-head">
+        <div><p class="margin">Install</p><h2 id="h-install">Two lines.</h2></div>
+        <p>Commands work as <code>/restyle</code>, or <code>/considered:restyle</code> if another plugin uses the same name.</p>
+      </div>
+      <div class="install">
+        <div class="term">
+          <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add ./considered&#10;/plugin install considered@considered">Copy</button></div>
+          <pre><span class="p">› </span>/plugin marketplace add ./considered
+<span class="p">› </span>/plugin install considered@considered</pre>
+        </div>
+        <div class="term">
+          <div class="term-h"><span>One session, no install</span><button class="copy" type="button" data-copy="claude --plugin-dir ./considered">Copy</button></div>
+          <pre><span class="p">$ </span>claude --plugin-dir ./considered</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</span>
+    <span>The frame is the default. The dot is the decision. · MIT</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var spec=document.getElementById('spec'), notes=document.getElementById('notes'), label=document.getElementById('sheet-label');
+  var b=document.getElementById('t-before'), a=document.getElementById('t-after');
+  var before=[
+    ['def','Type','system-ui, 800 weight, gradient text'],
+    ['def','Colour','indigo-500 → purple-500'],
+    ['def','Space','centred, p-4 on everything'],
+    ['def','Finish','rounded-2xl + shadow-lg, ✨ as an icon']
+  ];
+  var after=[
+    ['dec','Type','Fraunces display, Instrument Sans text'],
+    ['dec','Colour','warm ink on paper, one signal accent'],
+    ['dec','Space','left edge, 4/8/16/32 scale'],
+    ['dec','Finish','2px radius, hairline rules, no shadow']
+  ];
+  function render(list){
+    notes.innerHTML='';
+    list.forEach(function(n){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="tag '+n[0]+'">'+(n[0]==='def'?'default':'decision')+'</span><span><span class="'+n[0]+'">'+n[1]+'</span> <span class="what">'+n[2]+'</span></span>';
+      notes.appendChild(li);
+    });
+  }
+  function set(isAfter){
+    spec.classList.toggle('after',isAfter);
+    b.setAttribute('aria-pressed',String(!isAfter));
+    a.setAttribute('aria-pressed',String(isAfter));
+    label.textContent='/restyle · '+(isAfter?'after':'before');
+    render(isAfter?after:before);
+  }
+  b.addEventListener('click',function(){set(false)});
+  a.addEventListener('click',function(){set(true)});
+  set(false);
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy');
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)};
+      try{
+        navigator.clipboard.writeText(text).then(done,function(){selectPre(btn)});
+      }catch(e){selectPre(btn)}
+    });
+  });
+  function selectPre(btn){
+    var pre=btn.closest('.term').querySelector('pre');
+    var r=document.createRange();r.selectNodeContents(pre);
+    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    btn.textContent='Selected';setTimeout(function(){btn.textContent='Copy'},1600);
+  }
+})();
+</script>

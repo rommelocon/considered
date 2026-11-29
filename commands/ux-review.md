@@ -1,0 +1,47 @@
+---
+description: A UX pass on your current diff before merge — state gaps, hierarchy, affordance, copy. Must fix / should fix / nice to fix, with file and line.
+argument-hint: "[base branch or ref — defaults to the merge base with main]"
+allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bash(git log:*), Read, Grep, Glob
+---
+
+# /ux-review
+
+**When:** on your diff, before you merge it.
+
+## Steps
+
+1. **Get the diff.** Base = `$ARGUMENTS` if given, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
+
+2. **Keep the UI files only:** components, pages, templates, styles, copy/i18n files (`.tsx .jsx .vue .svelte .astro .html .css .scss` and string files). If there are none, say "No UI in this diff" and stop.
+
+3. **Read each changed file in full** — a missing state lives outside the changed lines.
+
+4. **Check, in this order**, loading the matching skill for each:
+   - **States** — `state-completeness`
+   - **Hierarchy** — `information-hierarchy`
+   - **Feedback & affordance** — `feedback-affordance`
+   - **Forms** — `form-ux` (only if the diff has inputs)
+   - **Copy** — labels say what happens, errors say how to recover, no "Something went wrong"
+   - **Accessibility** — names, roles, focus, contrast, target size
+   - **Responsive** — `responsive` (only if the diff touches layout)
+   - **DESIGN.md** — new hard-coded colours, fonts or spacing that bypass tokens
+
+5. **Report only on what the diff adds or makes worse.** Put problems that were already there in a short "Pre-existing" list at the end.
+
+```
+# UX review — <branch> vs <base>
+
+## Must fix (blocks merge)
+- `path:line` — issue — fix
+
+## Should fix
+- `path:line` — issue — fix
+
+## Nice to fix
+- `path:line` — issue — fix
+
+## Pre-existing (not from this diff)
+- ...
+```
+
+**Must fix** = a user gets stuck, loses data, can't use it with a keyboard or screen reader, or a state is missing. **Should fix** = real friction or a token bypassed. **Nice to fix** = polish. If a section is empty, write "None." Don't edit files unless asked.
