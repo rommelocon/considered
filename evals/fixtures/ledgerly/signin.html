@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <div class="title">Sign in</div>
+    <form id="signin">
+      <input name="email" placeholder="Email">
+      <input name="password" type="password" placeholder="Password">
+      <button class="btn-primary" type="submit">Submit</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('signin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/session', { method: 'POST', body: new FormData(e.target) });
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

@@ -175,7 +175,7 @@ footer .brand svg{width:20px;height:20px}
     <div class="hero">
       <div>
         <p class="kicker">A Claude Code plugin · <b>decided, not defaulted</b></p>
-        <h1>6 commands you type. 11 skills that <em>decide.</em></h1>
+        <h1>7 commands you type. 11 skills that <em>decide.</em></h1>
         <p class="lede">AI-built apps look alike because nobody decided anything. Considered asks who a screen is for before it's written, designs every state before it ships, and checks the diff before merge. <strong>Every decision goes into DESIGN.md</strong>, so the next session follows it too.</p>
         <div class="cta">
           <a class="btn primary" href="#install">Install the plugin</a>
@@ -209,7 +209,7 @@ footer .brand svg{width:20px;height:20px}
 
     <section id="commands" aria-labelledby="h-commands">
       <div class="sec-head">
-        <div><p class="margin">The 6 commands</p><h2 id="h-commands">You type these.</h2></div>
+        <div><p class="margin">The 7 commands</p><h2 id="h-commands">You type these.</h2></div>
         <p>Each one runs the skills it needs and returns a report in the same shape every time, so you can read it fast and act on it.</p>
       </div>
       <div class="cmds">
@@ -284,6 +284,18 @@ footer .brand svg{width:20px;height:20px}
 - Modal.tsx:17 #6366f1 bypasses token
 <span class="h">## Nice to fix</span>
 - "Submit" → "Send invite"</pre>
+        </article>
+
+        <article class="cmd">
+          <div class="cmd-name">/ux-flow<span>&lt;flow&gt;</span></div>
+          <div>
+            <p class="what">Maps a multi-screen flow from your routes and links, then checks what breaks between screens: return paths, Back and refresh, escape, progress, recovery from every error, dead ends.</p>
+            <p class="when"><b>When</b>A task spans more than one screen, like sign-up, checkout or onboarding.</p>
+          </div>
+<pre class="out">cart ─▶ sign-in ─▶ shipping ─▶ pay
+          <span class="s">✗ no returnTo</span>         │ declined
+                                <span class="s">✗ dead end</span>
+<span class="s">Blocker</span> Back from pay clears address</pre>
         </article>
 
         <article class="cmd">

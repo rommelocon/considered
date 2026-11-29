@@ -45,7 +45,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** the only way to create DESIGN.md on purpose is `/restyle`, which also changes your code. Teams starting a new project want the file first.
 **Ships as:** a command that harvests tokens, runs `visual-character`, and writes DESIGN.md without touching components. With `--check`, it reports drift instead: tokens in code but not in the doc, doc tokens unused in code, hard-coded values that bypass both.
 
-### `/ux-flow <flow>` — `planned`
+### `/ux-flow <flow>` — `shipped`
 **Gap:** every command looks at one screen or one diff. Many of the worst problems live between screens: a lost form on back-navigation, a dead end after an error, a sign-up with no way back to the cart.
 **Ships as:** a command that maps a multi-screen flow (sign-up, checkout, onboarding) from routes and links, then checks entry points, back/escape on every step, state carried between steps, progress, and recovery from each error.
 

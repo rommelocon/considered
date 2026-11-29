@@ -2,7 +2,7 @@
 
 Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
 
-- [Commands](#commands) — the 6 you type
+- [Commands](#commands) — the 7 you type
 - [Skills](#skills) — the 11 that decide
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
@@ -76,6 +76,17 @@ Skills: `ux-auditor` (audit, then fix mode), plus the lenses it pulls in, `desig
 - When the diff touches layout and the screen can be rendered, runs the rendered check at 360, 375 and 1280 px. Overflow or a clipped figure that the diff introduces is a must fix.
 - Tools: `git diff/merge-base/status/log`, `node` (for the bundled contrast and render scripts), `Read`, `Grep`, `Glob`. Edits nothing unless asked.
 
+### `/ux-flow <flow | starting route>`
+**When:** a task spans several screens, such as sign-up, checkout or onboarding.
+
+- Maps the flow from the code: file routes and router configs, every edge (`href`, `Link`, `navigate`/`redirect`, form actions, guards, `returnTo` params, state-driven steps), and where each step's state lives (URL, component, store, storage, server).
+- Walks it in a browser when it can, pressing Back, refreshing and deep-linking at every step. Otherwise it judges from the code and says so.
+- Checks entry points, return paths after detours, Back, refresh and new tab, escape, progress, error recovery, dead ends, the final irreversible step (review plus double-submit guard), session expiry mid-flow, and consistency.
+- Severities: lost input on Back, a cart lost on a detour and dead-end error screens are Blockers.
+- Hands back an ASCII map with broken edges marked, a per-step table (entry · state · Back · refresh · escape), findings placed *between* two screens with a fix, what works, and what wasn't verifiable. Edits nothing.
+
+Skills: `state-completeness`, `form-ux`, `ux-copy`, `information-hierarchy` (per step), plus the rendered check when available.
+
 ### `/design-md [--check] [folder]`
 **When:** at the start of a project, or when DESIGN.md and the code have drifted apart.
 
@@ -141,7 +152,7 @@ The same scale across every command.
 ## Evals and tests
 
 - **Trigger evals:** 22 cases, a should-load and a should-not-load prompt for each of the 11 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
-- **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
+- **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design`, `/ux-flow` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
 - **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render and token-drift scripts.
 - **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
 

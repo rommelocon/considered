@@ -63,7 +63,7 @@ jobs:
           --json evals/results/triggers.json
 
       # Commands on the Ledgerly fixture, graded against the golden lists in each case.yaml.
-      - name: Command evals (all 6 commands)
+      - name: Command evals (all 7 commands)
         if: steps.key.outputs.skip != 'true'
         run: >
           claude plugin eval .

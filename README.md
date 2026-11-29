@@ -1,11 +1,11 @@
 <p align="center"><img src="assets/mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Considered</h1>
-<p align="center"><b>6 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
+<p align="center"><b>7 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
 
 ---
 
-## The 6 commands
+## The 7 commands
 
 | Command | What it does | When |
 |---|---|---|
@@ -14,6 +14,7 @@
 | **`/ux-fix <file\|folder\|route\|url>`** | The audit, then the fixes: Blockers and Majors always, Minors and Polish when local and safe. Every change is mapped to its finding and re-verified (contrast, rendered widths, your tests). Anything that needs a product decision or a backend change is listed as open, with why. | When you want the audit fixed, not listed. |
 | **`/ux-design <feature>`** | Asks who the screen is for and what can go wrong, but only if your project doesn't already say. Then gives you a wireframe, the component spec, every state the screen can be in, and the accessibility callouts, via the `ux-designer` sub-agent. No code until you say go. | Before you build a new screen or feature. |
 | **`/ux-review [base]`** | Reads the UI files in your diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line. | On your diff, before you merge it. |
+| **`/ux-flow <flow>`** | Maps a multi-screen flow (sign-up, checkout, onboarding) from routes and links, then checks what breaks between screens: entry points, return paths, Back and refresh, escape, progress, recovery from every error, dead ends. | When a task spans more than one screen. |
 | **`/design-md [--check]`** | Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With `--check`, it reports drift instead: tokens in code but not in the doc, doc tokens never used, hard-coded colours that bypass both, and contrast claims that are out of date. | At the start of a project, or when the doc and the code have drifted apart. |
 
 ## The 11 skills underneath
@@ -58,7 +59,7 @@ considered/
 ├── .claude-plugin/
 │   ├── plugin.json
 │   └── marketplace.json
-├── commands/         restyle · ux-audit · ux-fix · ux-design · ux-review · design-md
+├── commands/         restyle · ux-audit · ux-fix · ux-design · ux-review · ux-flow · design-md
 ├── agents/           ux-designer
 ├── skills/           the 11 skills, one SKILL.md each
 ├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · test/

@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: cmd-ux-flow
+description: /ux-flow maps the Ledgerly invoice-payment flow from its files and finds the problems that live between screens.
+tags: [command, ux-flow, golden]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: /considered:ux-flow invoice payment, starting at pay.html
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+runs: 2
+graders:
+  - type: regex
+    name: has-map
+    pattern: "^#+\\s*Map"
+    flags: m
+  - type: regex
+    name: has-findings
+    pattern: "^#+\\s*Findings"
+    flags: m
+  - type: regex
+    name: map-names-the-steps
+    pattern: "signin[\\s\\S]*pay-details[\\s\\S]*pay-confirm"
+  - type: tool_used
+    name: edits-nothing
+    tool: Edit
+    min: 0
+    max: 0
+  - type: llm
+    name: matches-golden
+    weight: 3
+    criteria: |
+      Planted between-screen problems in pay.html → signin.html → pay-details.html →
+      pay-confirm.html → paid.html / error.html:
+      (1) sign-in has no return path: it always goes to index.html, so the payer loses the
+      invoice they were paying; (2) declined/failed payment goes to error.html, a dead end with
+      no link back and no retry, and the error doesn't say what happened; (3) card details live
+      only in the form (no URL/storage/server draft), so Back from confirm or a refresh loses
+      them; (4) confirm shows no review of amount/invoice/card and the Pay button has no
+      double-submit guard; (5) paid.html "Success!" says nothing about what was paid and has
+      no next action; (6) no step has a cancel/escape back to the invoice; (7) no progress
+      indicator across 4 steps.
+      Pass if the report finds at least 5 of the 7, each placed between the right screens with
+      an applicable fix, and the map shows the steps and the broken edges. Fail if it invents
+      problems not in the files or reports mostly per-screen styling issues instead of flow.

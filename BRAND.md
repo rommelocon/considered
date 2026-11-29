@@ -4,7 +4,7 @@
 **Considered.** As in "a considered choice": something someone thought about before choosing. The whole product checks for one thing on every screen: was this **decided**, or did it fall out of a **default**?
 
 ## Line
-> **6 commands you type. 11 skills that decide.**
+> **7 commands you type. 11 skills that decide.**
 
 Secondary: *UX that was decided, not defaulted.*
 
