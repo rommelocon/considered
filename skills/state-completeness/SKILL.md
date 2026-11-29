@@ -28,7 +28,5 @@ The happy path is one state out of many. A screen isn't designed until every sta
 2. Fill the table above for the component — mark N/A rows with why.
 3. Check the code has a branch for each non-N/A row (`isLoading`, `error`, `data.length === 0`, …). A missing branch is a **Must fix**.
 
-## Copy rules
-- Errors: *what happened* + *what to do*. Never "Something went wrong", never a raw error code alone.
-- Empty states: never just "No data".
-- Don't blame the user ("You entered an invalid…" → "Use a date after today").
+## Copy
+The wording for every state lives in `ux-copy`: errors say what happened and what to do (§2), empty states name the next action (§3), and success and loading text say what happened and what's loading (§4). Never "Something went wrong", "No data" or a raw error code on its own.

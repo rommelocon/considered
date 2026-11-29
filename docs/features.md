@@ -3,7 +3,7 @@
 Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
 
 - [Commands](#commands) — the 4 you type
-- [Skills](#skills) — the 10 that decide
+- [Skills](#skills) — the 11 that decide
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
 - [Severity scale](#severity-scale)
@@ -37,7 +37,7 @@ Skills: `design-system`, `visual-character`, `responsive`.
 - Returns **Top 3** highest-impact fixes, then every finding as *severity · element · issue · fix*, then **what already works** so fixes don't undo it, then what wasn't verifiable.
 - Asks for a target in one line if none was given.
 
-Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-completeness`, `form-ux`, `feedback-affordance`, `responsive`, `accessibility` as the screen needs.
+Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-completeness`, `form-ux`, `feedback-affordance`, `responsive`, `accessibility`, `ux-copy` as the screen needs.
 
 ### `/ux-design <feature>`
 **When:** before you build a new screen or feature.
@@ -57,7 +57,7 @@ Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-c
 
 - Base defaults to `git merge-base HEAD main`, falling back to `master`, then to the working-tree diff. Includes staged and unstaged changes.
 - Keeps UI files only (`.tsx .jsx .vue .svelte .astro .html .css .scss`, copy/i18n files) and reads each in full, since a missing state lives outside the changed lines.
-- Checks, in order: states, hierarchy, feedback & affordance, forms, copy, accessibility (the `accessibility` skill), responsive, DESIGN.md token bypasses.
+- Checks, in order: states, hierarchy, feedback & affordance, forms, copy (the `ux-copy` skill, string files included), accessibility (the `accessibility` skill), responsive, DESIGN.md token bypasses.
 - Reports only what the diff adds or makes worse, as **must fix / should fix / nice to fix** with `path:line`; older problems go in a short *Pre-existing* list.
 - When the diff touches layout and the screen can be rendered, runs the rendered check at 360, 375 and 1280 px. Overflow or a clipped figure that the diff introduces is a must fix.
 - Tools: `git diff/merge-base/status/log`, `node` (for the bundled contrast and render scripts), `Read`, `Grep`, `Glob`. Edits nothing unless asked.
@@ -80,6 +80,7 @@ The commands run these on demand. Claude also loads them by itself whenever it t
 | 8 | **Visual Character** | Derives a look from the product's subject (3 nouns + 1 feeling + an outside reference). Decides type, colour, space, finish as tokens before markup. Fonts named only with how they load. Lists the generic-AI-app tells. | Character paragraph + token set, light and dark |
 | 9 | **Responsive** | What tables, amounts, inputs, touch targets, primary actions, bottom bars, nav, filters, modals and hover-only UI become under 640 px. `dvh`, safe areas, reduced motion. | 360 px checks |
 | 10 | **Accessibility** | WCAG 2.2 AA: landmarks and heading outline, accessible names matching visible labels, native HTML before ARIA, keyboard paths with no traps, focus into and back out of dialogs, live regions for async results, colour never the only signal, reflow at 320 px, `prefers-reduced-motion`, 24 × 24 px targets (2.5.8). Contrast via `contrast.mjs`. Says what source can't prove. | Checklist; failures are Blockers |
+| 11 | **UX Copy** | Actions named by outcome (verb + object, same verb from button to toast), errors as *what happened + what to do* with a real control, empty states by kind (first use / no results / done / no permission), success and loading text, one term per concept via a DESIGN.md **Glossary**, sentence case, second person, real plurals, no concatenated strings. Ships a grep for the usual suspects. | Before → after copy; severity table |
 
 ---
 

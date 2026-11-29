@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Considered</h1>
-<p align="center"><b>4 commands you type. 10 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
+<p align="center"><b>4 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
 
 ---
 
@@ -14,7 +14,7 @@
 | **`/ux-design <feature>`** | Asks who the screen is for and what can go wrong, but only if your project doesn't already say. Then gives you a wireframe, the component spec, every state the screen can be in, and the accessibility callouts, via the `ux-designer` sub-agent. No code until you say go. | Before you build a new screen or feature. |
 | **`/ux-review [base]`** | Reads the UI files in your diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line. | On your diff, before you merge it. |
 
-## The 10 skills underneath
+## The 11 skills underneath
 
 The commands run them on demand. Claude also loads them by itself whenever it touches UI.
 
@@ -28,6 +28,7 @@ The commands run them on demand. Claude also loads them by itself whenever it to
 8. **Visual Character.** A look taken from what your product is about, with a font that actually loads. Decided as tokens before the markup, never the framework palette.
 9. **Responsive.** What tables, amounts, inputs, touch targets and bottom bars become under 640 px.
 10. **Accessibility.** Landmarks, accessible names, native HTML before ARIA, focus that returns after dialogs, live regions, reduced motion, computed contrast, 24 px targets.
+11. **UX Copy.** Actions named by outcome, errors that say what happened and what to do, empty states that name the next step, one term per concept, sentence case.
 
 ## Install
 
@@ -57,7 +58,7 @@ considered/
 │   └── marketplace.json
 ├── commands/         restyle · ux-audit · ux-design · ux-review
 ├── agents/           ux-designer
-├── skills/           the 10 skills, one SKILL.md each
+├── skills/           the 11 skills, one SKILL.md each
 ├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page

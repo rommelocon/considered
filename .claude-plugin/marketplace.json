@@ -1,6 +1,6 @@
 {
   "name": "considered",
-  "description": "Considered: UX that was decided, not defaulted. 4 commands you type, 10 skills that decide.",
+  "description": "Considered: UX that was decided, not defaulted. 4 commands you type, 11 skills that decide.",
   "owner": {
     "name": "Considered"
   },
@@ -8,7 +8,7 @@
     {
       "name": "considered",
       "source": "./",
-      "description": "UX that was decided, not defaulted. /restyle, /ux-audit, /ux-design, /ux-review plus 10 skills Claude loads whenever it touches UI.",
+      "description": "UX that was decided, not defaulted. /restyle, /ux-audit, /ux-design, /ux-review plus 11 skills Claude loads whenever it touches UI.",
       "version": "1.0.0"
     }
   ]

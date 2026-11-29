@@ -18,7 +18,8 @@ Work through these skills in order, and let each one constrain the next:
 5. `feedback-affordance` — what responds, how fast, what needs confirmation.
 6. `responsive` — what changes under 640 px.
 7. `accessibility` — landmarks, heading outline, names for icon-only controls, focus path through every state, what gets announced.
-8. `design-system` — every visual value points at a DESIGN.md token. If a token is missing, say so under open questions; don't make one up.
+8. `ux-copy` — every label, error, empty state and toast in the wireframe and state table is real copy that follows it.
+9. `design-system` — every visual value points at a DESIGN.md token. If a token is missing, say so under open questions; don't make one up.
 
 ## Output — return exactly this
 

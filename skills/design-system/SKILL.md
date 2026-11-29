@@ -47,7 +47,13 @@ Action hierarchy rules, empty/error/loading conventions, form validation strateg
 Breakpoints and what tables, amounts, inputs, nav and bottom bars become under 640 px.
 
 ## Voice
-Tone, capitalisation (sentence case?), terms we use and don't.
+Tone, capitalisation (sentence case by default), person (you / your), and the error / empty / success patterns. Rules are in `ux-copy`.
+
+### Glossary
+| Use | Not | Means |
+|---|---|---|
+| Sign in | Log in, Login | Starting a session |
+(one term per concept the user sees; `ux-copy` §5)
 
 ## Don'ts
 Specific things this product never does.

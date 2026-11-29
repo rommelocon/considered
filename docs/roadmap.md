@@ -25,7 +25,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** accessibility is one bullet line inside `ux-auditor`, `ux-review` and `ux-designer` — names, roles, focus, contrast, target size — with no rules behind it. It's the only Blocker category without a skill.
 **Ships as:** an **Accessibility** skill: landmarks, heading outline, accessible names, ARIA only where native HTML can't, focus order and focus return after dialogs, keyboard traps, `prefers-reduced-motion`, live regions for async results, WCAG 2.2 target size (2.5.8). The other skills point at it instead of repeating a line.
 
-### UX Copy as its own skill — `planned`
+### UX Copy as its own skill — `shipped`
 **Gap:** copy rules are split across `state-completeness` (errors, empty), `form-ux` (labels, submit) and `ux-review` (one line). There's no single place for button verbs, terminology consistency, or tone.
 **Ships as:** a **UX Copy** skill: outcome-named actions, error = what happened + what to do, empty states that name the next action, one term per concept (a glossary section in DESIGN.md), sentence case, no blame.
 

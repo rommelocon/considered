@@ -26,7 +26,7 @@ description: Use whenever a UI has inputs — forms, settings, filters, checkout
 - Validate **on blur** for format, **on submit** for everything; re-validate **on input** only once a field has shown an error (so the error clears as they fix it).
 - Never validate an empty field on blur. Never disable the submit button to signal errors — let them press it and show what's wrong.
 - On submit failure: error summary at the top linking to each field, focus moves to the summary or first invalid field, each field has its message next to it (`aria-describedby`, `aria-invalid`).
-- Messages say how to fix: "Enter a date after 1 Dec 2026", not "Invalid date".
+- Messages say how to fix: "Enter a date after 1 Dec 2026", not "Invalid date". Wording rules for labels, help and errors are in `ux-copy`.
 - Server errors map back to the field when possible. **Never clear the user's input on error.**
 
 ## Smart defaults
