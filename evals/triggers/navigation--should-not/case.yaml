@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-navigation--should-not
+description: The navigation skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, navigation]
+execution:
+  prompt: "Add an index on invoices.customer_id and explain how it changes the query plan for listing a customer's invoices."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-navigation
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)navigation([^a-z-]|$)"
+    min: 0
+    max: 0

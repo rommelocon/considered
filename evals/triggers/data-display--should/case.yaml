@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-data-display--should
+description: The data-display skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, data-display]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Turn the invoices table in index.html into a proper admin table: sorting, filters for status and customer, pagination, and bulk actions."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-data-display
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)data-display([^a-z-]|$)"
+    min: 1

@@ -1,6 +1,6 @@
 schema_version: "1.0"
 name: trigger-intent-discovery--should
-description: The intent-discovery skill loads from its description alone on a prompt it covers.
+description: Intent discovery runs on a new-screen prompt — via the skill, or via /ux-design, which runs it first.
 tags: [trigger, should-trigger, intent-discovery]
 context:
   scaffold_script: stage.sh
@@ -12,7 +12,7 @@ execution:
 runs: 3
 graders:
   - type: tool_used
-    name: loads-intent-discovery
+    name: loads-intent-discovery-or-ux-design
     tool: Skill
-    input_match: "(^|[\"' ]|considered:)intent-discovery([^a-z-]|$)"
+    input_match: "(^|[\"' ]|considered:)(intent-discovery|ux-design)([^a-z-]|$)"
     min: 1

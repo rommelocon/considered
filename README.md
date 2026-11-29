@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Considered</h1>
-<p align="center"><b>7 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
+<p align="center"><b>7 commands you type. 13 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
 
 ---
 
@@ -17,7 +17,7 @@
 | **`/ux-flow <flow>`** | Maps a multi-screen flow (sign-up, checkout, onboarding) from routes and links, then checks what breaks between screens: entry points, return paths, Back and refresh, escape, progress, recovery from every error, dead ends. | When a task spans more than one screen. |
 | **`/design-md [--check]`** | Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With `--check`, it reports drift instead: tokens in code but not in the doc, doc tokens never used, hard-coded colours that bypass both, and contrast claims that are out of date. | At the start of a project, or when the doc and the code have drifted apart. |
 
-## The 11 skills underneath
+## The 13 skills underneath
 
 The commands run them on demand. Claude also loads them by itself whenever it touches UI.
 
@@ -32,6 +32,8 @@ The commands run them on demand. Claude also loads them by itself whenever it to
 9. **Responsive.** What tables, amounts, inputs, touch targets and bottom bars become under 640 px.
 10. **Accessibility.** Landmarks, accessible names, native HTML before ARIA, focus that returns after dialogs, live regions, reduced motion, computed contrast, 24 px targets.
 11. **UX Copy.** Actions named by outcome, errors that say what happened and what to do, empty states that name the next step, one term per concept, sentence case.
+12. **Navigation.** What goes in the nav and how deep it goes, where you are (current item, breadcrumbs, titles that agree), and filters, tabs and records in the URL.
+13. **Data Display.** Tables ordered by rank with numbers that line up, visible filters with "x of y", bulk actions with a selection count, chart vs table, KPIs compared to something.
 
 ## Install
 
@@ -61,7 +63,7 @@ considered/
 │   └── marketplace.json
 ├── commands/         restyle · ux-audit · ux-fix · ux-design · ux-review · ux-flow · design-md
 ├── agents/           ux-designer
-├── skills/           the 11 skills, one SKILL.md each
+├── skills/           the 13 skills, one SKILL.md each
 ├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · test/
 ├── evals/            trigger + command evals on a fixture app (see evals/README.md)
 ├── assets/           mark.svg · icon.svg

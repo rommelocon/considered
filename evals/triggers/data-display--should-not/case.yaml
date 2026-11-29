@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-data-display--should-not
+description: The data-display skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, data-display]
+execution:
+  prompt: "Write a Python script that reads invoices.csv and prints the total amount per customer to the terminal."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-data-display
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)data-display([^a-z-]|$)"
+    min: 0
+    max: 0

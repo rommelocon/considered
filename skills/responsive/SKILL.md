@@ -10,7 +10,7 @@ Design the ≤640 px version on purpose; don't let it be whatever the desktop la
 ## What things become under 640 px
 | Element | Becomes |
 |---|---|
-| **Data tables** | Stacked cards: the row's identity as the title, the 2–3 fields that matter, the rest behind a tap. Or keep a table with the first column sticky and horizontal scroll *inside the table only* — never page-level horizontal scroll. Drop columns by rank (`information-hierarchy`). |
+| **Data tables** | Stacked cards: the row's identity as the title, the 2–3 fields that matter, the rest behind a tap. Or keep a table with the first column sticky and horizontal scroll *inside the table only* — never page-level horizontal scroll. Drop columns by rank (`information-hierarchy`); table rules in `data-display`. |
 | **Amounts / numbers** | Never truncated or wrapped mid-number. Tabular figures, right-aligned in lists, currency symbol attached. Large totals scale down a step rather than overflow; abbreviate (12.4k) only where precision isn't the point. |
 | **Inputs** | Full width, ≥16 px font (prevents iOS zoom), correct `inputmode` / `type` / `autocomplete`, labels above, never side by side unless one value. |
 | **Touch targets** | ≥44×44 px (≥24 px absolute minimum with spacing), ≥8 px between adjacent targets. Expand the hit area with padding, not the visual. |

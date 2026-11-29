@@ -13,7 +13,7 @@ The feature, the answers to who / what / worst case, relevant file paths, and DE
 Work through these skills in order, and let each one constrain the next:
 1. `intent-discovery` — restate who, the one job, and the worst case in one line each.
 2. `information-hierarchy` — rank every action and piece of content. Exactly one primary action per view.
-3. `form-ux` — if there are inputs.
+3. `form-ux` — if there are inputs. `navigation` — if the feature adds a page, a section or tabs. `data-display` — if it shows tables, charts or KPIs.
 4. `state-completeness` — every state, not just the happy path.
 5. `feedback-affordance` — what responds, how fast, what needs confirmation.
 6. `responsive` — what changes under 640 px.

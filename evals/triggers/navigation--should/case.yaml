@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-navigation--should
+description: The navigation skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, navigation]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Ledgerly is getting a Customers section and a Reports section. Work out the app navigation: what goes in the sidebar, how deep it goes, and how people know where they are."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-navigation
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)navigation([^a-z-]|$)"
+    min: 1

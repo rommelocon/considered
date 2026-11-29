@@ -19,7 +19,7 @@ Each case's `stage.sh` calls one of the fixture scripts. The CLI only runs scaff
 ## Run
 
 ```bash
-# skill triggering: 22 cases. The Skill call is what's being tested, so there's no without-plugin arm
+# skill triggering: 26 cases. The Skill call is what's being tested, so there's no without-plugin arm
 claude plugin eval . --tag trigger --ablation none --scaffold --trust-plugin
 
 # one skill
@@ -32,7 +32,7 @@ claude plugin eval . --tag command --ablation none --scaffold --trust-plugin --a
 - `--case` takes one glob. Repeating the flag keeps only the last one.
 - **Windows:** the eval runner won't grant Bash without a sandbox, so cases that use the bundled scripts (`/ux-audit`, `/ux-review`, `/restyle`) only run on Linux/macOS (CI). Trigger cases and `/ux-design` run anywhere.
 - Results go to `evals/results/<timestamp>/` (git-ignored), with an HTML report.
-- Cost per full run: triggers ≈ $0.10–0.25 per run × 66 runs; commands ≈ $1–4 each.
+- Cost per full run: triggers ≈ $0.10–0.25 per run × 78 runs; commands ≈ $1–4 each.
 
 ## What the planted problems are
 

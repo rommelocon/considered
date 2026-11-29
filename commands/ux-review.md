@@ -21,6 +21,8 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
    - **Hierarchy** — `information-hierarchy`
    - **Feedback & affordance** — `feedback-affordance`
    - **Forms** — `form-ux` (only if the diff has inputs)
+   - **Navigation** — `navigation` (only if the diff touches nav, routes, tabs, filters or page titles)
+   - **Data display** — `data-display` (only if the diff touches tables, charts, KPIs or bulk actions)
    - **Copy** — `ux-copy` (on every string the diff adds or changes, including string/i18n files; new terms checked against the DESIGN.md Glossary)
    - **Accessibility** — `accessibility` (run `node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs"` on any colour pair the diff adds or changes and quote the ratio; a new dialog, menu or custom widget gets the full focus and keyboard check)
    - **Responsive** — `responsive` (only if the diff touches layout). If it does and the changed screen can be rendered (a running dev server, or a browser tool), run the `responsive` *Rendered check* at 360, 375 and 1280 px on the routes the diff changes. Overflow or a clipped figure that this diff introduces is a **Must fix**. If it can't be rendered, list it under *Not verifiable*.

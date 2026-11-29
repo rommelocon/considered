@@ -53,7 +53,7 @@ jobs:
           npm i -g @anthropic-ai/claude-code
 
       # Skill triggering: the Skill call is the thing under test, so no without-plugin arm.
-      - name: Trigger evals (11 skills × should / should-not)
+      - name: Trigger evals (13 skills × should / should-not)
         if: steps.key.outputs.skip != 'true'
         run: >
           claude plugin eval .

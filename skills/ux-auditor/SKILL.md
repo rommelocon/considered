@@ -15,6 +15,8 @@ Two modes. Default is **audit** unless the user says fix.
    - Forms — `form-ux` (if inputs)
    - Feedback & affordance — `feedback-affordance`
    - Responsive — `responsive`
+   - Navigation — `navigation` (if the screen has nav, breadcrumbs, tabs or filters)
+   - Data display — `data-display` (if it has tables, charts, KPIs or bulk actions)
    - Visual decisions vs defaults — `visual-character`, `design-system`
    - Accessibility — `accessibility` (structure, names, keyboard and focus, announcements, contrast computed with `scripts/contrast.mjs` — a contrast finding states the printed ratio, motion, target size)
    - Copy — `ux-copy` (outcome-named actions, errors with a way forward, empty states with a next action, one term per concept; severities in its table)

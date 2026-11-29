@@ -49,11 +49,11 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** every command looks at one screen or one diff. Many of the worst problems live between screens: a lost form on back-navigation, a dead end after an error, a sign-up with no way back to the cart.
 **Ships as:** a command that maps a multi-screen flow (sign-up, checkout, onboarding) from routes and links, then checks entry points, back/escape on every step, state carried between steps, progress, and recovery from each error.
 
-### Navigation & IA skill — `planned`
+### Navigation & IA skill — `shipped`
 **Gap:** `responsive` decides tab bar vs menu, but nothing decides what goes in the nav, how deep it goes, or how a user knows where they are.
 **Ships as:** a **Navigation** skill: top-level destinations from user jobs, ≤ 2 levels deep where possible, current-location indicators, breadcrumbs for deep records, deep-linkable state (filters, tabs in the URL), consistent page titles.
 
-### Data-dense screens skill — `planned`
+### Data-dense screens skill — `shipped`
 **Gap:** dashboards, admin tables and reports are the most common AI-built screens and get the least guidance — only a mobile-table row in `responsive`.
 **Ships as:** a **Data Display** skill: table column order by rank, sort/filter/pagination conventions, number formatting and alignment, bulk actions with selection count, chart vs table choice, KPI tiles that say compared to what.
 

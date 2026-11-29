@@ -2,7 +2,7 @@
 
 | Doc | What's in it |
 |---|---|
-| [features.md](features.md) | Everything Considered does today (v1.0.0): the 7 commands, the 11 skills, the sub-agent, and what each one hands back. |
+| [features.md](features.md) | Everything Considered does today (v1.0.0): the 7 commands, the 13 skills, the sub-agent, and what each one hands back. |
 | [roadmap.md](roadmap.md) | What's planned next, why each item is needed, and the gaps in v1.0.0 it closes. |
 
 New here? Start with the [README](../README.md) for install, then [features.md](features.md).

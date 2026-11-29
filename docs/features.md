@@ -3,7 +3,7 @@
 Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
 
 - [Commands](#commands) — the 7 you type
-- [Skills](#skills) — the 11 that decide
+- [Skills](#skills) — the 13 that decide
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
 - [Severity scale](#severity-scale)
@@ -116,6 +116,8 @@ The commands run these on demand. Claude also loads them by itself whenever it t
 | 9 | **Responsive** | What tables, amounts, inputs, touch targets, primary actions, bottom bars, nav, filters, modals and hover-only UI become under 640 px. `dvh`, safe areas, reduced motion. | 360 px checks |
 | 10 | **Accessibility** | WCAG 2.2 AA: landmarks and heading outline, accessible names matching visible labels, native HTML before ARIA, keyboard paths with no traps, focus into and back out of dialogs, live regions for async results, colour never the only signal, reflow at 320 px, `prefers-reduced-motion`, 24 × 24 px targets (2.5.8). Contrast via `contrast.mjs`. Says what source can't prove. | Checklist; failures are Blockers |
 | 11 | **UX Copy** | Actions named by outcome (verb + object, same verb from button to toast), errors as *what happened + what to do* with a real control, empty states by kind (first use / no results / done / no permission), success and loading text, one term per concept via a DESIGN.md **Glossary**, sentence case, second person, real plurals, no concatenated strings. Ships a grep for the usual suspects. | Before → after copy; severity table |
+| 12 | **Navigation** | Top-level destinations from user jobs (≤ 7, named for what's there, ordered by use), ≤ 2 levels deep, current location with `aria-current` + a non-colour cue, breadcrumbs for deep records, `<title>` = `<h1>` = nav label, tabs/filters/sort/search/page/record in the URL with `replace` vs `push`, Back that restores the list. | Checklist |
+| 13 | **Data Display** | Column order by rank, right-aligned tabular numbers with consistent units, no truncated figures, meaningful empty cells, default sort that answers the job, visible filters with "x of y" and Clear all, pagination vs infinite scroll, bulk actions with a count, chart-vs-table table, chart labelling, KPIs compared to a period, target or benchmark, dashboards built from decisions. | Checklist |
 
 ---
 
@@ -151,7 +153,7 @@ The same scale across every command.
 
 ## Evals and tests
 
-- **Trigger evals:** 22 cases, a should-load and a should-not-load prompt for each of the 11 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
+- **Trigger evals:** 26 cases, a should-load and a should-not-load prompt for each of the 13 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
 - **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design`, `/ux-flow` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
 - **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render and token-drift scripts.
 - **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
