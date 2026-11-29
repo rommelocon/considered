@@ -54,6 +54,27 @@ claude --plugin-dir ./considered
 
 Commands work as `/restyle` or, if another plugin uses the same name, `/considered:restyle`.
 
+## Configuration (optional)
+
+`.claude/considered.json` in your project:
+
+```json
+{
+  "guardrails": true,
+  "review": { "base": "develop", "block": ["Blocker"] },
+  "ignore": ["src/generated/**", "vendor/**"]
+}
+```
+
+| Key | Default | What it does |
+|---|---|---|
+| `guardrails` | `false` | Turns on the hooks. At session start DESIGN.md is loaded into context, and after every edit to a UI file Claude is told about raw colours, `gray-*`/`blue-500`-style palette classes and fonts DESIGN.md doesn't name. They never block. `CONSIDERED_GUARDRAILS=1` turns them on for one session. |
+| `review.base` | `main`, then `master` | The branch `/ux-review` compares against. |
+| `review.block` | `["Blocker", "Major"]` | Which severities count as **Must fix** in `/ux-review`. |
+| `ignore` | none | Path globs no command, script or hook reports on: generated code, vendored UI kits. |
+
+`node scripts/config.mjs` prints the effective settings and flags invalid values.
+
 ## Layout
 
 ```
@@ -64,7 +85,8 @@ considered/
 ├── commands/         restyle · ux-audit · ux-fix · ux-design · ux-review · ux-flow · design-md
 ├── agents/           ux-designer
 ├── skills/           the 13 skills, one SKILL.md each
-├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · test/
+├── hooks/            hooks.json · guardrails.mjs (opt-in)
+├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · token-drift.mjs · config.mjs · test/
 ├── evals/            trigger + command evals on a fixture app (see evals/README.md)
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page

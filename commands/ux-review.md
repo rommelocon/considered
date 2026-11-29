@@ -10,9 +10,11 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 
 ## Steps
 
-1. **Get the diff.** Base = `$ARGUMENTS` if given, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
+0. **Read the project's settings:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs"` prints `.claude/considered.json` with the defaults filled in: `review.base`, `review.block`, `ignore`. Mention any `problems` it reports in one line.
 
-2. **Keep the UI files only:** components, pages, templates, styles, copy/i18n files (`.tsx .jsx .vue .svelte .astro .html .css .scss` and string files). If there are none, say "No UI in this diff" and stop.
+1. **Get the diff.** Base = `$ARGUMENTS` if given, otherwise `review.base` from the settings, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
+
+2. **Drop ignored paths** (the settings' `ignore` globs: generated code, vendored UI kits), then **keep the UI files only:** components, pages, templates, styles, copy/i18n files (`.tsx .jsx .vue .svelte .astro .html .css .scss` and string files). If there are none, say "No UI in this diff" and stop.
 
 3. **Read each changed file in full** — a missing state lives outside the changed lines.
 
@@ -49,4 +51,4 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 - ...
 ```
 
-**Must fix** = a user gets stuck, loses data, can't use it with a keyboard or screen reader, or a state is missing. **Should fix** = real friction or a token bypassed. **Nice to fix** = polish. If a section is empty, write "None." Don't edit files unless asked.
+Bucket by severity (the `ux-auditor` scale): a finding is **Must fix** when its severity is in `review.block` (default: Blocker and Major, meaning a user gets stuck, loses data, can't use it with a keyboard or screen reader, a state is missing, or real error risk). The rest of Blocker/Major/Minor is **Should fix** (real friction, a token bypassed), and Polish is **Nice to fix**. If `review.block` is narrower (e.g. only Blocker), say so in the report's first line. If a section is empty, write "None." Don't edit files unless asked.

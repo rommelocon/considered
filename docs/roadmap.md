@@ -73,7 +73,7 @@ Status: `planned` · `in progress` · `shipped`
 
 ## Later — wider reach
 
-### Hooks for automatic guardrails — `planned`
+### Hooks for automatic guardrails — `shipped`
 **Gap:** skills only apply when Claude remembers to load them. A hard-coded `#3b82f6` written mid-session is caught at review, not when it's typed.
 **Ships as:** opt-in plugin hooks: a `SessionStart` hook that loads DESIGN.md into context when it exists, and a `PostToolUse` hook on edits to UI files that flags raw hex colours, framework palette classes (`gray-*`, `blue-500`) and font stacks not in DESIGN.md.
 
@@ -93,7 +93,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** RTL text is one word in the overflow row of `state-completeness`.
 **Ships as:** checks for logical CSS properties (`margin-inline-start`), 30–40 % text expansion, locale-aware number, date and currency formatting, mirrored icons, and strings kept out of components.
 
-### Configurable base branch and severity — `planned`
+### Configurable base branch and severity — `shipped`
 **Gap:** `/ux-review` assumes `main` then `master`. Teams on `develop` or trunk with release branches have to pass the base every time, and can't tune what blocks merge.
 **Ships as:** a `considered` section in DESIGN.md (or `.claude/considered.json`) for base branch, which severities block, and ignored paths (generated code, vendored UI kits).
 

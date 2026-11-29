@@ -27,14 +27,15 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadConfig, isIgnored } from './config.mjs';
 
-const CODE_EXT = new Set(['.css', '.scss', '.sass', '.less', '.html', '.vue', '.svelte', '.astro', '.jsx', '.tsx', '.js', '.ts', '.mjs', '.mdx']);
+export const CODE_EXT = new Set(['.css', '.scss', '.sass', '.less', '.html', '.vue', '.svelte', '.astro', '.jsx', '.tsx', '.js', '.ts', '.mjs', '.mdx']);
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', '.astro', 'coverage', 'vendor', '.turbo', '.cache', 'storybook-static']);
 const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
-const PALETTE_RE = new RegExp(`\\b(?:bg|text|border|ring|outline|fill|stroke|from|via|to|divide|placeholder|accent|caret|decoration|shadow)-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, 'g');
-const DEF_RE = /(--[A-Za-z0-9_-]+)\s*:\s*([^;}{]*)/g;
+export const PALETTE_RE = new RegExp(`\\b(?:bg|text|border|ring|outline|fill|stroke|from|via|to|divide|placeholder|accent|caret|decoration|shadow)-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, 'g');
+export const DEF_RE = /(--[A-Za-z0-9_-]+)\s*:\s*([^;}{]*)/g;
 const USE_RE = /var\(\s*(--[A-Za-z0-9_-]+)/g;
-const COLOR_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\([^)]*\)/g;
+export const COLOR_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\([^)]*\)/g;
 const DOC_TOKEN_RE = /(?<![A-Za-z0-9_-])(--[A-Za-z][A-Za-z0-9_-]*)/g;
 
 function fail(msg) {
@@ -89,10 +90,12 @@ export async function analyse(rootArg, designArg, { harvest = false } = {}) {
   const hardcoded = new Map(); // value -> [loc]
   const framework = new Map(); // class -> [loc]
   const notParsed = [];
+  const { config } = loadConfig(root); // .claude/considered.json "ignore" globs
 
   for await (const file of walk(root)) {
     const name = basename(file);
     const rel = relative(root, file).replace(/\\/g, '/');
+    if (isIgnored(rel, config, root)) continue;
     if (/^tailwind\.config\.|^theme\.(js|ts|mjs|cjs)$|tokens?\.(js|ts|json)$/.test(name)) notParsed.push(rel);
     if (!CODE_EXT.has(extname(file)) || resolve(file) === designPath) continue;
     const text = await readFile(file, 'utf8');

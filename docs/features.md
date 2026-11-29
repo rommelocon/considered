@@ -7,6 +7,7 @@ Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md)
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
 - [Severity scale](#severity-scale)
+- [Configuration and guardrails](#configuration-and-guardrails)
 - [Evals and tests](#evals-and-tests)
 - [Install and invocation](#install-and-invocation)
 
@@ -151,11 +152,24 @@ The same scale across every command.
 
 ---
 
+## Configuration and guardrails
+
+Optional `.claude/considered.json` (see the README for the table). `scripts/config.mjs` reads it, fills in defaults and reports invalid values.
+
+- **`guardrails`** (opt-in): plugin hooks in `hooks/hooks.json`.
+  - `SessionStart` adds DESIGN.md (root or `docs/`, up to 12k characters) to context, or says there is none and points to `/design-md`.
+  - `PostToolUse` on `Edit|Write|MultiEdit` to UI files checks only the text the edit added. It reports raw colour literals outside token definitions, Tailwind default-palette classes, and font stacks whose first family DESIGN.md doesn't name.
+  - The findings come back as context for Claude. They never block, and the hook exits silently on any error.
+- **`review.base` / `review.block`:** `/ux-review`'s base branch and which severities are Must fix.
+- **`ignore`:** globs respected by `/ux-review`, `token-drift.mjs` (so `/design-md --check`) and the guardrail hook.
+
+---
+
 ## Evals and tests
 
 - **Trigger evals:** 26 cases, a should-load and a should-not-load prompt for each of the 13 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
 - **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design`, `/ux-flow` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
-- **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render and token-drift scripts.
+- **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render, token-drift and config scripts and the guardrail hook.
 - **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
 
 ---

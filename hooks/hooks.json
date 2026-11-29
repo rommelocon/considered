@@ -1,0 +1,20 @@
+{
+  "description": "Considered guardrails — opt-in: set \"guardrails\": true in .claude/considered.json (or CONSIDERED_GUARDRAILS=1). Loads DESIGN.md at session start; flags raw colours, framework palette classes and unknown fonts in UI edits.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guardrails.mjs\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guardrails.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

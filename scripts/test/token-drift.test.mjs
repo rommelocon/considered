@@ -56,6 +56,18 @@ test('harvest needs no DESIGN.md and returns token values', async () => {
   assert.deepEqual(withTokens.tokens.find((t) => t.token === '--ink'), { token: '--ink', value: '#1c1917', definedAt: ['src/tokens.css:1'], uses: 1 });
 });
 
+test('respects ignore globs from .claude/considered.json', async () => {
+  mkdirSync(join(dir, '.claude'), { recursive: true });
+  writeFileSync(join(dir, '.claude', 'considered.json'), JSON.stringify({ ignore: ['src/b.css'] }));
+  try {
+    const r = await analyse(dir);
+    assert.ok(!r.hardcoded.some((h) => h.value === 'rgb(17 24 39)'));
+    assert.ok(r.hardcoded.some((h) => h.value === '#e5e7eb'));
+  } finally {
+    rmSync(join(dir, '.claude'), { recursive: true, force: true });
+  }
+});
+
 test('CLI exit codes', () => {
   assert.equal(spawnSync('node', [cli, dir]).status, 2);
   assert.equal(spawnSync('node', [cli, ledgerly]).status, 1); // no DESIGN.md
