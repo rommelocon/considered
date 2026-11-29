@@ -1,6 +1,6 @@
 ---
 name: ux-auditor
-description: Use when pointed at any existing UI — a file, URL, component or screenshot — with "audit" (returns a severity-ranked fix list) or "fix" (returns the fixed code with the findings it addresses). Powers /ux-audit and /ux-review.
+description: Use when pointed at any existing UI — a file, URL, component or screenshot — with "audit" (returns a severity-ranked fix list) or "fix" (returns the fixed code with the findings it addresses). Powers /ux-audit, /ux-fix and /ux-review.
 ---
 
 # UX Auditor

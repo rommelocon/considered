@@ -37,7 +37,7 @@ Status: `planned` · `in progress` · `shipped`
 
 ## Next — new commands and skills
 
-### `/ux-fix <file | URL>` — `planned`
+### `/ux-fix <file | URL>` — `shipped`
 **Gap:** `ux-auditor` already has a *fix* mode, but no command exposes it. Today you run `/ux-audit`, then ask in prose for the fixes.
 **Ships as:** a command that runs fix mode: fixes Blockers and Majors, safe Minors and Polish, returns the changes mapped to findings and lists what's left open with why.
 

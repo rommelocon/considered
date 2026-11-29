@@ -2,7 +2,7 @@
 
 Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
 
-- [Commands](#commands) — the 4 you type
+- [Commands](#commands) — the 5 you type
 - [Skills](#skills) — the 11 that decide
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
@@ -39,6 +39,19 @@ Skills: `design-system`, `visual-character`, `responsive`.
 - Asks for a target in one line if none was given.
 
 Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-completeness`, `form-ux`, `feedback-affordance`, `responsive`, `accessibility`, `ux-copy` as the screen needs.
+
+### `/ux-fix <file | folder | route | URL>`
+**When:** you want the audit fixed, not listed.
+
+- Maps the target to source: a URL or route is traced to its files in the project. A screenshot or a page outside the project can't be fixed, so it runs `/ux-audit` instead and says so.
+- Audits silently with every lens, measuring contrast with `contrast.mjs` and layout with the rendered check.
+- Fixes Blockers and Majors always, and Minors and Polish only when the change is local and safe. Reuses components and DESIGN.md tokens, makes no drive-by refactors, and keeps behaviour the same (a `<div onclick>` becomes a `<button>` with the same handler).
+- Leaves open anything that needs a product decision, a backend change, a new dependency, a shared component's API, or a token DESIGN.md doesn't have yet.
+- Re-verifies: computed contrast before → after, rendered 360 / 375 / 1280 px, and the project's own type-check, lint and tests. A fix that fails goes back to *Open*.
+- Hands back: *Fixed* (finding · severity · change · `file:line`), *Verified*, *Open* (why, and what it needs), *Not verifiable*. Every finding lands in exactly one of Fixed or Open.
+- Warns in one line when the target files have uncommitted changes.
+
+Skills: `ux-auditor` (audit, then fix mode), plus the lenses it pulls in, `design-system` when values are needed, `ux-copy`, `accessibility`.
 
 ### `/ux-design <feature>`
 **When:** before you build a new screen or feature.

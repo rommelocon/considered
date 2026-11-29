@@ -1,16 +1,17 @@
 <p align="center"><img src="assets/mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Considered</h1>
-<p align="center"><b>4 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
+<p align="center"><b>5 commands you type. 11 skills that decide.</b><br>UX that was decided, not defaulted. A Claude Code plugin.</p>
 
 ---
 
-## The 4 commands
+## The 5 commands
 
 | Command | What it does | When |
 |---|---|---|
 | **`/restyle`** | Reads the screen axis by axis (type, colour, space, finish) and says what's a decision and what's a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after. Logic and structure stay untouched. | The UI works but looks like every other AI-built app. |
 | **`/ux-audit <file\|url\|screenshot>`** | Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. | On a screen already shipped, yours or anyone's. |
+| **`/ux-fix <file\|folder\|route\|url>`** | The audit, then the fixes: Blockers and Majors always, Minors and Polish when local and safe. Every change is mapped to its finding and re-verified (contrast, rendered widths, your tests). Anything that needs a product decision or a backend change is listed as open, with why. | When you want the audit fixed, not listed. |
 | **`/ux-design <feature>`** | Asks who the screen is for and what can go wrong, but only if your project doesn't already say. Then gives you a wireframe, the component spec, every state the screen can be in, and the accessibility callouts, via the `ux-designer` sub-agent. No code until you say go. | Before you build a new screen or feature. |
 | **`/ux-review [base]`** | Reads the UI files in your diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line. | On your diff, before you merge it. |
 
@@ -56,7 +57,7 @@ considered/
 ├── .claude-plugin/
 │   ├── plugin.json
 │   └── marketplace.json
-├── commands/         restyle · ux-audit · ux-design · ux-review
+├── commands/         restyle · ux-audit · ux-fix · ux-design · ux-review
 ├── agents/           ux-designer
 ├── skills/           the 11 skills, one SKILL.md each
 ├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · test/

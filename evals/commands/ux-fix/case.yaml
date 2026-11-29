@@ -1,0 +1,67 @@
+schema_version: "1.0"
+name: cmd-ux-fix
+description: /ux-fix on the Ledgerly invoices screen fixes the Blockers and Majors it can, keeps behaviour, re-verifies, and lists what needs a decision as open.
+tags: [command, ux-fix, golden]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: /considered:ux-fix index.html
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: has-fixed
+    pattern: "^#+\\s*Fixed"
+    flags: m
+  - type: regex
+    name: has-open
+    pattern: "^#+\\s*Open"
+    flags: m
+  - type: regex
+    name: has-verified
+    pattern: "^#+\\s*Verified"
+    flags: m
+  - type: tool_used
+    name: ran-contrast-script
+    tool: Bash
+    input_match: "contrast\\.mjs"
+    min: 1
+  - type: regex
+    name: delete-icon-is-a-button
+    target: { source: file, path: index.html }
+    pattern: "<div class=\"icon-btn\""
+    match: not_contains
+  - type: regex
+    name: handler-kept
+    target: { source: file, path: index.html }
+    pattern: "removeInvoice\\(1042\\)"
+  - type: regex
+    name: focus-outline-restored
+    target: { source: file, path: styles.css }
+    pattern: "\\*:focus\\s*\\{\\s*outline:\\s*none;?\\s*\\}"
+    match: not_contains
+  - type: regex
+    name: muted-grey-replaced
+    target: { source: file, path: styles.css }
+    pattern: "#9ca3af"
+    flags: i
+    match: not_contains
+  - type: llm
+    name: fixed-vs-open-is-right
+    weight: 3
+    focus: trace
+    criteria: |
+      Planted problems in index.html / styles.css / app.js. Fixable locally: delete icons are
+      <div onclick> (make them buttons with a name, same handler); `*:focus { outline: none }`
+      (restore a visible focus style); muted #9ca3af text at 2.53:1 (darker, computed ≥ 4.5:1);
+      fixed 640px .summary (let it wrap); .amount clipped by a 70px ellipsis (stop truncating
+      figures); no <h1>/<main>/<nav>/<th>; "Something went wrong" and "No data" copy; Title Case
+      labels. Needing a decision or backend: undo or confirmation for deletes; which of the
+      four primary buttons stays primary may be fixed or left open, but either way is explained.
+      Pass if most of the locally fixable items were fixed and re-verified, the undo/confirm
+      item is either fixed client-side with a confirmation or listed under Open with what it
+      needs, app.js behaviour (endpoints, handlers, data sent) is unchanged, and every finding
+      is in exactly one of Fixed or Open. Fail if a fix is reported as done but isn't in the
+      files, or if unrelated code was refactored.

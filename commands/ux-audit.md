@@ -47,4 +47,4 @@ Target: `$ARGUMENTS`. If it is empty, ask for a file, URL or screenshot in one l
 
 Severity: **Blocker** (someone can't finish the task or is harmed), **Major** (finishes with real friction or error risk), **Minor** (slows or confuses), **Polish** (looks unconsidered).
 
-Every finding names a **specific element** and a **fix you can apply**. "Improve hierarchy" is not a finding. Do not edit files — offer `fix` mode at the end.
+Every finding names a **specific element** and a **fix you can apply**. "Improve hierarchy" is not a finding. Do not edit files — end by offering `/ux-fix <target>` to fix what you found.
