@@ -45,6 +45,11 @@ graders:
     pattern: "Lorem ipsum|\\[Button\\]"
     flags: i
     match: not_contains
+  - type: tool_used
+    name: designer-read-the-skills
+    tool: Read
+    input_match: 'skills[/\\]+[a-z-]+[/\\]+SKILL\.md'
+    min: 3
   - type: llm
     name: spec-quality
     criteria: |
