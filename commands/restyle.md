@@ -32,7 +32,7 @@ Target: `$ARGUMENTS` (if empty, find the main UI entry points in this project an
 
 4. **Apply.** Replace every *Default* row with the DESIGN.md token. Centralise values as tokens (CSS custom properties, Tailwind theme, or the project's existing token layer) rather than hard-coding. Make sure every font you name actually loads.
 
-5. **Check** contrast (text ≥ 4.5:1, large text and UI ≥ 3:1), focus rings are still visible, and the layout still holds at 375 px.
+5. **Check** contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) by running `node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs"` on every changed pair, light and dark (`design-system` §5) — report the printed ratios, never estimates. Also check focus rings are still visible and the layout still holds at 375 px.
 
 ## Hand back
 
@@ -40,6 +40,8 @@ Target: `$ARGUMENTS` (if empty, find the main UI entry points in this project an
 ## Before → After
 | Axis | Before | After | Token |
 ...
+## Contrast (computed)
+| Pair | Theme | Ratio | Passes |
 ## Files changed
 - path — what changed (presentation only)
 ## Out of scope (needs a structural change)

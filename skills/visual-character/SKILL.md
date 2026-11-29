@@ -28,4 +28,4 @@ Then pick a reference outside software that shares that world (a field notebook,
 Centered hero with gradient text · three feature cards with icons in tinted circles · indigo/violet accent · `rounded-2xl` + soft shadow on every surface · Inter + gray-500 body · sparkles emoji · "Get started" + "Learn more" twins · every section the same height and padding.
 
 ## 5. Output
-A **Character** paragraph and the token set for DESIGN.md (`design-system`), with light and dark values and verified contrast pairs. Then — and only then — markup.
+A **Character** paragraph and the token set for DESIGN.md (`design-system`), with light and dark values and contrast pairs computed with `scripts/contrast.mjs` (`design-system` §5 — never estimated). If a chosen accent or tinted neutral misses its threshold, adjust lightness until the script passes it, rather than reporting it close enough. Then — and only then — markup.

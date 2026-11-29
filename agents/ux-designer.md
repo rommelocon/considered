@@ -43,7 +43,7 @@ Primary: …   Secondary: …   Tertiary: …
 - Landmarks and heading order
 - Focus order and where focus goes after each action
 - Accessible names for icon-only controls
-- Contrast pairs to check
+- Contrast pairs to check (fg token on bg token; ratios get computed with `scripts/contrast.mjs` at build time — don't estimate them here)
 - Target sizes
 
 ## Open questions

@@ -24,7 +24,12 @@ One paragraph: what the product is about and how that shows up visually. (from v
 Families (with how they load), scale (name → size/line-height), weights in use, numeric style (tabular?), max line length.
 
 ## Colour
-Neutrals ramp, one accent, semantic (success / warning / danger / info), each as a named token with light and dark values and the contrast pairs that are verified.
+Neutrals ramp, one accent, semantic (success / warning / danger / info), each as a named token with light and dark values.
+
+| Pair (fg on bg) | Theme | Ratio | Use | Passes |
+|---|---|---|---|---|
+| `--text` (#1c1917) on `--surface` (#fafaf9) | light | 16.74:1 | body text | text, aaa |
+(every ratio computed with `scripts/contrast.mjs` — see §5)
 
 ## Space
 Base unit and scale, layout widths, gutters, density (compact / comfortable), section rhythm.
@@ -52,3 +57,19 @@ Specific things this product never does.
 - Tokens in code and DESIGN.md use the same names.
 - When a screen needs a value that isn't in DESIGN.md, add the token to DESIGN.md first, then use it.
 - Hard-coded colours, font stacks or one-off spacing in components are review findings.
+
+## 5. Verify contrast — compute, never estimate
+A ratio judged by eye is how a 4.2:1 pair gets reported as passing. Every contrast claim — in DESIGN.md, a `/restyle` hand-back, an audit finding — comes from the bundled script:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs" "#5f6b7a" "#fafaf9" "oklch(0.55 0.15 250)" "#ffffff"
+# #5f6b7a on #fafaf9  5.19:1  text pass · large pass · ui pass · aaa FAIL
+# oklch(0.55 0.15 250) on #ffffff  4.85:1  text pass · large pass · ui pass · aaa FAIL
+```
+
+- Pass colours in pairs, foreground first. Accepts hex, `rgb()`, `hsl()`, `oklch()`. Resolve tokens to their literal values first (`var(--x)` and Tailwind names aren't understood).
+- A translucent foreground is composited over its background; a translucent background must be flattened over the surface behind it first.
+- Thresholds (WCAG 2.2 AA): body text 4.5:1 · large text (≥ 24 px, or ≥ 18.66 px bold) 3:1 · UI parts, borders that identify a control, and focus rings 3:1 against what's next to them. Ratios are never rounded up — 4.49:1 fails.
+- Which pairs to check: every text token on every surface it sits on, accent text and filled-button label, each semantic colour as text and as a fill, placeholder and disabled text (report it, even though disabled is exempt), input borders and focus rings against the page. Light **and** dark.
+- Record the printed ratio in the Colour table. If the script can't run (no Node), write *unverified* in the Ratio column — never an estimate.
+- `--require text` exits non-zero if any pair misses 4.5:1; `--json` for structured output.

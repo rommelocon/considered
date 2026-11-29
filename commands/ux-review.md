@@ -22,7 +22,7 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
    - **Feedback & affordance** — `feedback-affordance`
    - **Forms** — `form-ux` (only if the diff has inputs)
    - **Copy** — labels say what happens, errors say how to recover, no "Something went wrong"
-   - **Accessibility** — names, roles, focus, contrast, target size
+   - **Accessibility** — names, roles, focus, contrast (run `node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs"` on any colour pair the diff adds or changes; quote the ratio), target size
    - **Responsive** — `responsive` (only if the diff touches layout)
    - **DESIGN.md** — new hard-coded colours, fonts or spacing that bypass tokens
 

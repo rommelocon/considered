@@ -1,0 +1,120 @@
+# Features (v1.0.0)
+
+Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
+
+- [Commands](#commands) — the 4 you type
+- [Skills](#skills) — the 9 that decide
+- [Sub-agent](#sub-agent)
+- [DESIGN.md](#designmd)
+- [Severity scale](#severity-scale)
+- [Install and invocation](#install-and-invocation)
+
+---
+
+## Commands
+
+### `/restyle [file | folder | route]`
+**When:** the UI works but looks like every other AI-built app.
+
+- Diagnoses the target on 4 axes — **type, colour, space, finish** — and marks each value as a **decision** or a **default**, with `file:line` evidence.
+- Ends the diagnosis with one sentence: *"This reads as ___ because ___."*
+- Makes sure `DESIGN.md` exists and is complete; writes one from existing tokens plus a visual-character direction if there is none, and shows it before applying.
+- Replaces every default with a DESIGN.md token, centralised in the project's token layer (CSS custom properties, Tailwind theme, etc.). Checks every named font actually loads.
+- Checks contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) with the bundled `scripts/contrast.mjs` and reports computed ratios, light and dark; also visible focus rings, and layout at 375 px.
+- **Presentation only.** Logic, data flow, props, routes, DOM order and copy meaning stay untouched; anything structural goes under *Out of scope*.
+- Hands back: before → after table per axis, files changed, out of scope, how to see it.
+- With no argument, finds the main UI entry points and confirms scope in one line first.
+
+Skills: `design-system`, `visual-character`, `responsive`.
+
+### `/ux-audit <file | URL | screenshot>`
+**When:** on a screen already shipped, yours or anyone's.
+
+- Accepts a source file (and the components it renders), a URL (rendered with a browser tool when available), or a screenshot.
+- For screenshots, says what can't be verified from pixels (focus order, screen-reader labels, hover).
+- Returns **Top 3** highest-impact fixes, then every finding as *severity · element · issue · fix*, then **what already works** so fixes don't undo it, then what wasn't verifiable.
+- Asks for a target in one line if none was given.
+
+Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-completeness`, `form-ux`, `feedback-affordance`, `responsive` as the screen needs.
+
+### `/ux-design <feature>`
+**When:** before you build a new screen or feature.
+
+- Reads DESIGN.md, README, specs, routes and components first; asks at most 3 questions (who, the one job, worst case) and only for what the project doesn't answer.
+- Hands off to the `ux-designer` sub-agent, which returns the design package:
+  - ASCII wireframe, desktop and ≤ 640 px if it differs
+  - Action hierarchy (primary / secondary / tertiary)
+  - Component spec — reuse vs new, props, tokens
+  - State table — trigger, what the user sees, way out
+  - Accessibility callouts
+  - Open questions
+- **Writes no code.** Ends with *"Say go to implement, or tell me what to change."*
+
+### `/ux-review [base]`
+**When:** on your diff, before you merge it.
+
+- Base defaults to `git merge-base HEAD main`, falling back to `master`, then to the working-tree diff. Includes staged and unstaged changes.
+- Keeps UI files only (`.tsx .jsx .vue .svelte .astro .html .css .scss`, copy/i18n files) and reads each in full, since a missing state lives outside the changed lines.
+- Checks, in order: states, hierarchy, feedback & affordance, forms, copy, accessibility, responsive, DESIGN.md token bypasses.
+- Reports only what the diff adds or makes worse, as **must fix / should fix / nice to fix** with `path:line`; older problems go in a short *Pre-existing* list.
+- Read-only: restricted to `git diff/merge-base/status/log`, `Read`, `Grep`, `Glob`. Edits nothing unless asked.
+
+---
+
+## Skills
+
+The commands run these on demand. Claude also loads them by itself whenever it touches UI.
+
+| # | Skill | Covers | Hands back |
+|---|---|---|---|
+| 1 | **Intent Discovery** | Who is on the screen, the one job, the worst case. Answers from the project first, asks only gaps (≤ 3 questions, each with a best guess). | `Who / Job / Worst case`, each with its source |
+| 2 | **Information Hierarchy** | Ranks actions primary / secondary / tertiary — exactly one primary per view. Ranks content 1–3, picks F / Z / single-column scanning, sets density from the user. | Squint test, heading outline, tabular numbers |
+| 3 | **State Completeness** | Initial, loading, empty (first use / no results), error (recoverable / blocking), success, partial, offline, stale, permission-denied, overflow. | A state table; a missing code branch is a must fix |
+| 4 | **Form UX** | Ask less, grouping, one column, visible labels, right input types and `autocomplete`, blur/submit validation, error summary, smart defaults, progressive disclosure, outcome-named submit. | Field-by-field rules |
+| 5 | **Feedback & Affordance** | Response-time budget (< 100 ms → > 10 s), undo vs confirm vs typed confirm, clickable looks clickable, disabled has a reason, visible `:focus-visible`. | Per-control state checklist |
+| 6 | **UX Auditor** | *Audit* mode: severity-ranked findings through every lens. *Fix* mode: fixes Blockers and Majors (and safe Minors/Polish) and maps each change to its finding. | Findings or fixed code + mapping |
+| 7 | **Design System** | Finds or writes `DESIGN.md` (root or `docs/`) from tokens already in the code, completes missing sections, keeps code and doc names in sync. | A complete DESIGN.md |
+| 8 | **Visual Character** | Derives a look from the product's subject (3 nouns + 1 feeling + an outside reference). Decides type, colour, space, finish as tokens before markup. Fonts named only with how they load. Lists the generic-AI-app tells. | Character paragraph + token set, light and dark |
+| 9 | **Responsive** | What tables, amounts, inputs, touch targets, primary actions, bottom bars, nav, filters, modals and hover-only UI become under 640 px. `dvh`, safe areas, reduced motion. | 360 px checks |
+
+---
+
+## Sub-agent
+
+**`ux-designer`** — tools: `Read`, `Grep`, `Glob` only, so it can't write code.
+Works through intent → hierarchy → forms → states → feedback → responsive → design-system, each constraining the next. Reuses existing components before inventing new ones. Uses real labels and example data in wireframes — no "Lorem ipsum", no "Button". Missing tokens become open questions, never invented values.
+
+---
+
+## DESIGN.md
+
+One file at the project root (or `docs/DESIGN.md`) that holds every visual and interaction decision. Required sections:
+
+Character · Type · Colour · Space · Finish · Components · Patterns · Don'ts
+
+Rules: token names match between code and doc; a new value is added to DESIGN.md before it's used; hard-coded colours, font stacks and one-off spacing are review findings.
+
+---
+
+## Severity scale
+
+The same scale across every command.
+
+| Audit | Review | Means |
+|---|---|---|
+| Blocker | Must fix | Can't finish, data loss, inaccessible |
+| Major | Must / should fix | Real friction or error risk, missing state |
+| Minor | Should fix | Slows or confuses |
+| Polish | Nice to fix | Works, but reads as a default |
+
+---
+
+## Install and invocation
+
+```bash
+/plugin marketplace add rommelocon/considered
+/plugin install considered@considered
+```
+
+Or for one session: `claude --plugin-dir ./considered`.
+Commands run as `/restyle` or, when another plugin claims the name, `/considered:restyle`.
