@@ -90,8 +90,8 @@ considered/
 ├── evals/            trigger + command evals on a fixture app (see evals/README.md)
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page
-├── docs/             features · roadmap
-├── BRAND.md
+├── docs/             features · roadmap · examples/ (DESIGN.md, ux-review.yml)
+├── BRAND.md · CHANGELOG.md · CONTRIBUTING.md
 └── README.md
 ```
 

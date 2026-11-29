@@ -1,4 +1,4 @@
-# Features (v1.0.0)
+# Features (v1.1.0)
 
 Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md).
 

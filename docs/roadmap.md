@@ -1,6 +1,6 @@
 # Roadmap
 
-What's planned after v1.0.0, and the gap each item closes. Nothing here ships until it's in [features.md](features.md).
+What was planned after v1.0.0, and the gap each item closes. Everything below shipped in **v1.1.0** (see [CHANGELOG.md](../CHANGELOG.md)); new items get added here first. Nothing here ships until it's in [features.md](features.md).
 
 Priority:
 - **Now** — closes a gap that makes v1.0.0 findings wrong or unverifiable.
@@ -99,7 +99,7 @@ Status: `planned` · `in progress` · `shipped`
 
 ---
 
-## Housekeeping
+## Housekeeping — done in v1.1.0
 
 - `CHANGELOG.md` and semantic version bumps in `.claude-plugin/plugin.json` per release.
 - `CONTRIBUTING.md`: how to add a skill (frontmatter, description that triggers, a Checks list, an eval).
