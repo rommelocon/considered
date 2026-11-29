@@ -1,7 +1,7 @@
 ---
 description: A UX pass on your current diff before merge — state gaps, hierarchy, affordance, copy. Must fix / should fix / nice to fix, with file and line.
 argument-hint: "[base branch or ref — defaults to the merge base with main]"
-allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bash(git log:*), Read, Grep, Glob
+allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bash(git log:*), Bash(node:*), Read, Grep, Glob
 ---
 
 # /ux-review
@@ -23,7 +23,7 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
    - **Forms** — `form-ux` (only if the diff has inputs)
    - **Copy** — labels say what happens, errors say how to recover, no "Something went wrong"
    - **Accessibility** — `accessibility` (run `node "${CLAUDE_PLUGIN_ROOT}/scripts/contrast.mjs"` on any colour pair the diff adds or changes and quote the ratio; a new dialog, menu or custom widget gets the full focus and keyboard check)
-   - **Responsive** — `responsive` (only if the diff touches layout)
+   - **Responsive** — `responsive` (only if the diff touches layout). If it does and the changed screen can be rendered (a running dev server, or a browser tool), run the `responsive` *Rendered check* at 360, 375 and 1280 px on the routes the diff changes. Overflow or a clipped figure that this diff introduces is a **Must fix**. If it can't be rendered, list it under *Not verifiable*.
    - **DESIGN.md** — new hard-coded colours, fonts or spacing that bypass tokens
 
 5. **Report only on what the diff adds or makes worse.** Put problems that were already there in a short "Pre-existing" list at the end.
@@ -41,6 +41,9 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 - `path:line` — issue — fix
 
 ## Pre-existing (not from this diff)
+- ...
+
+## Not verifiable
 - ...
 ```
 

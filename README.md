@@ -58,7 +58,7 @@ considered/
 ├── commands/         restyle · ux-audit · ux-design · ux-review
 ├── agents/           ux-designer
 ├── skills/           the 10 skills, one SKILL.md each
-├── scripts/          contrast.mjs — computed WCAG ratios
+├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page
 ├── docs/             features · roadmap

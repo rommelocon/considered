@@ -20,7 +20,8 @@ Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md)
 - Ends the diagnosis with one sentence: *"This reads as ___ because ___."*
 - Makes sure `DESIGN.md` exists and is complete; writes one from existing tokens plus a visual-character direction if there is none, and shows it before applying.
 - Replaces every default with a DESIGN.md token, centralised in the project's token layer (CSS custom properties, Tailwind theme, etc.). Checks every named font actually loads.
-- Checks contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) with the bundled `scripts/contrast.mjs` and reports computed ratios, light and dark; also visible focus rings, and layout at 375 px.
+- Checks contrast (text ≥ 4.5:1, large text and UI ≥ 3:1) with the bundled `scripts/contrast.mjs` and reports computed ratios, light and dark; also visible focus rings.
+- Renders the page at 360, 375 and 1280 px, before and after, using a browser tool or `scripts/render-check.mjs`. It measures overflow, clipped text and numbers, small targets and small inputs with `scripts/layout-probe.js`, and attaches screenshots. When nothing can render the page, the hand-back says so under *Not verifiable*.
 - **Presentation only.** Logic, data flow, props, routes, DOM order and copy meaning stay untouched; anything structural goes under *Out of scope*.
 - Hands back: before → after table per axis, files changed, out of scope, how to see it.
 - With no argument, finds the main UI entry points and confirms scope in one line first.
@@ -31,6 +32,7 @@ Skills: `design-system`, `visual-character`, `responsive`.
 **When:** on a screen already shipped, yours or anyone's.
 
 - Accepts a source file (and the components it renders), a URL (rendered with a browser tool when available), or a screenshot.
+- For URLs, and files with a dev server, it runs the rendered check at 360, 375 and 1280 px: a measured overflow probe plus screenshots, reported in a *Rendered* table.
 - For screenshots, says what can't be verified from pixels (focus order, screen-reader labels, hover).
 - Returns **Top 3** highest-impact fixes, then every finding as *severity · element · issue · fix*, then **what already works** so fixes don't undo it, then what wasn't verifiable.
 - Asks for a target in one line if none was given.
@@ -57,7 +59,8 @@ Skills: `ux-auditor` in audit mode, pulling in `information-hierarchy`, `state-c
 - Keeps UI files only (`.tsx .jsx .vue .svelte .astro .html .css .scss`, copy/i18n files) and reads each in full, since a missing state lives outside the changed lines.
 - Checks, in order: states, hierarchy, feedback & affordance, forms, copy, accessibility (the `accessibility` skill), responsive, DESIGN.md token bypasses.
 - Reports only what the diff adds or makes worse, as **must fix / should fix / nice to fix** with `path:line`; older problems go in a short *Pre-existing* list.
-- Read-only: restricted to `git diff/merge-base/status/log`, `Read`, `Grep`, `Glob`. Edits nothing unless asked.
+- When the diff touches layout and the screen can be rendered, runs the rendered check at 360, 375 and 1280 px. Overflow or a clipped figure that the diff introduces is a must fix.
+- Tools: `git diff/merge-base/status/log`, `node` (for the bundled contrast and render scripts), `Read`, `Grep`, `Glob`. Edits nothing unless asked.
 
 ---
 

@@ -17,7 +17,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `/restyle`, `design-system` and `visual-character` all require "verified contrast pairs", but nothing computes them. Claude estimates ratios by eye, which is how a 4.2:1 pair gets reported as passing.
 **Ships as:** a small bundled script (`scripts/contrast.mjs`) that takes two colours (hex, rgb, oklch) and prints the WCAG ratio and pass/fail for text, large text and UI. Skills call it instead of estimating, and DESIGN.md records the computed number.
 
-### Rendered checks at 360 / 375 px — `planned`
+### Rendered checks at 360 / 375 px — `shipped`
 **Gap:** `responsive` says "test at 360 px and 375 px" and `/restyle` says "the layout still holds at 375 px", but neither renders anything. Overflow and clipped numbers are only guessed from source.
 **Ships as:** when a browser tool is available, `/restyle`, `/ux-audit <url>` and `/ux-review` open the page at 360, 375 and 1280 px, check `scrollWidth > clientWidth`, and attach screenshots. When none is available, the report says so under *Not verifiable*.
 

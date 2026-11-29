@@ -5,7 +5,7 @@ description: Use whenever building or reviewing app screens that will be used on
 
 # Responsive
 
-Design the ≤640 px version on purpose; don't let it be whatever the desktop layout collapses into. Test at **360 px and 375 px** wide, and with the on-screen keyboard open.
+Design the ≤640 px version on purpose; don't let it be whatever the desktop layout collapses into. Test at **360 px and 375 px** wide (rendered, see *Rendered check*), and with the on-screen keyboard open.
 
 ## What things become under 640 px
 | Element | Becomes |
@@ -28,8 +28,29 @@ Design the ≤640 px version on purpose; don't let it be whatever the desktop la
 - Respect `prefers-reduced-motion`; mobile is where motion sickness and battery cost bite.
 - Page must never scroll horizontally at 360 px.
 
+## Rendered check — render it, don't guess from source
+Overflow and clipped numbers can't be proven by reading code. Render the page at **360, 375 and 1280 px** and measure. Use the first route that's available:
+
+1. **A browser tool in this session** (Claude in Chrome, the built-in browser, a Playwright MCP). For each width: set the viewport (or resize the window), reload, evaluate the whole of `${CLAUDE_PLUGIN_ROOT}/scripts/layout-probe.js` in the page, and take a screenshot. Check the returned `viewport.width` is the width you asked for. If the tool can't get the window that narrow, say so and don't report that width as checked.
+2. **No browser tool, but there's a URL or an HTML file:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/render-check.mjs" <url | file>`. It runs the same probe at all three widths, saves full-page screenshots to a temp folder (the paths are in the JSON) and exits `0` if every width holds, `2` if one doesn't, and `3` if no browser is available. It needs Playwright in the project (`npm i -D playwright`). Don't install it without asking.
+3. **Neither** → list "Rendered layout at 360 / 375 / 1280 px" under *Not verifiable*. Never write "holds at 375 px" from reading source.
+
+**Getting a URL for source files:** use a dev server that's already running, or start the project's own `dev` script in the background, check, and stop it afterwards. If it needs secrets or a backend you don't have, it's *Not verifiable*.
+
+**Reading the probe:**
+| Field | Finding |
+|---|---|
+| `pageOverflow` true, or `offenders` non-empty (even when `pageClipsX` hides the scrollbar) | **Major**: page scrolls sideways, or content is cut off. Name each offender's selector and how many px it sticks out (`past`). |
+| `clipped` with `hasNumber` and no `fullValueAvailable` | **Major**: a figure is cut off (an amount, a date, an ID) |
+| `clipped` text without numbers | **Minor** if the full value is reachable some other way, **Major** if not |
+| `smallTargets` | `accessibility` §7: under 24 px with no spacing exemption is **Major** |
+| `under44` at phone widths | Polish or Minor, depending on how often the control is used |
+| `smallInputs` at phone widths | **Minor**: iOS zooms the page when the input is focused |
+
+Attach or link the screenshots in the report, labelled by width. Wide content that scrolls inside its own container (a table wrapper with `overflow-x: auto`) is deliberate and isn't flagged.
+
 ## Checks
-- [ ] 360 px: no horizontal page scroll, no clipped numbers
+- [ ] 360 px: no horizontal page scroll, no clipped numbers (rendered, or listed as not verifiable)
 - [ ] Every tap target ≥44 px
 - [ ] Primary action reachable with the keyboard open
 - [ ] Bottom bar clears the home indicator

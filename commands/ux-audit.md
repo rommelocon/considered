@@ -13,7 +13,8 @@ Target: `$ARGUMENTS`. If it is empty, ask for a file, URL or screenshot in one l
 
 1. **Get the screen.**
    - *File:* read it and the components it renders.
-   - *URL:* fetch or open it (use a browser tool if one is available, so you see the rendered page, not just markup).
+   - *URL:* open it in a browser tool if one is available, so you see the rendered page and not just the markup. Then run the `responsive` *Rendered check* at 360, 375 and 1280 px: the layout probe at each width, plus screenshots. With no browser tool, use `render-check.mjs`. If neither works, fetch the markup and list the rendered layout under *Not verifiable*.
+   - *File* in a project with a running or startable dev server: do the rendered check on its route too.
    - *Screenshot:* read the image. Say what you can't verify from pixels alone (focus order, screen-reader labels, hover states).
 
 2. **Run the `ux-auditor` skill in `audit` mode.** It pulls in `information-hierarchy`, `state-completeness`, `form-ux`, `feedback-affordance` and `responsive` as the screen requires.
@@ -32,6 +33,10 @@ Target: `$ARGUMENTS`. If it is empty, ask for a file, URL or screenshot in one l
 | # | Severity | Element | Issue | Fix |
 |---|---|---|---|---|
 | 1 | Blocker | `Pay now` button (checkout.tsx:88) | ... | ... |
+
+## Rendered (360 / 375 / 1280 px)
+| Width | Holds? | Offenders / clipped | Screenshot |
+(omit for screenshots and for files that couldn't be rendered; say why under Not verifiable)
 
 ## What already works
 - <specific things to keep, so a fix doesn't undo them>
