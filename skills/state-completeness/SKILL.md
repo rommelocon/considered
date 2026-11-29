@@ -21,7 +21,7 @@ The happy path is one state out of many. A screen isn't designed until every sta
 | **Offline** | Network can drop (mobile, PWA, field use) | Banner, queued actions marked pending, disable only what truly needs the network |
 | **Stale** | Data can change underneath (dashboards, shared records) | "Updated 4 min ago", refresh, conflict message on save |
 | **Permission-denied** | Roles exist | Hide what they can never do; disable with a reason what they could do with access |
-| **Overflow** | User content | Long names, 0 items, 1 item, 10 000 items, RTL text, big numbers |
+| **Overflow** | User content | Long names, 0 items, 1 item, 10 000 items, RTL text, big numbers, 40 % longer translations (`ux-copy` §7) |
 
 ## The empty product — first run
 An empty list is one state. A brand-new account where *every* screen is empty is another, and it's where most users leave. Design it on purpose.

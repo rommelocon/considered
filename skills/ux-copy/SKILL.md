@@ -1,6 +1,6 @@
 ---
 name: ux-copy
-description: Use whenever UI text is written or reviewed — button labels, links, errors, empty states, toasts, confirmations, loading text, headings, form help, string/i18n files. Actions named by outcome, errors that say what happened and what to do, empty states that name the next step, one term per concept, sentence case, no blame.
+description: Use whenever UI text is written or reviewed — button labels, links, errors, empty states, toasts, confirmations, loading text, headings, form help, string/i18n files, translations, locale formatting, right-to-left layouts. Actions named by outcome, errors that say what happened and what to do, empty states that name the next step, one term per concept, sentence case, no blame.
 ---
 
 # UX Copy
@@ -78,9 +78,33 @@ Never just "No data", "Nothing here" or an illustration with no words.
 - **Short:** buttons 1–3 words, toasts one line, errors two sentences at most. Cut "please", "simply", "just", "successfully" and exclamation marks.
 - **No ambiguous icons standing in for words** where the action isn't universal (`feedback-affordance`).
 
-## 7. Strings in code
-- User-visible strings live in one place (an i18n/strings file, or constants next to the component when there's no i18n). No string built by concatenation (`"Delete " + count + " item"`): use the platform's plural/ICU format so it can be translated.
-- Room for 30–40 % longer text in translations: no fixed-width buttons sized to English.
+## 7. Strings in code, other languages, right-to-left
+**Strings**
+- User-visible strings live in one place (an i18n/strings file, or constants next to the component when there's no i18n), keyed by meaning (`invoice.delete.confirm`), not by English text.
+- No string built by concatenation (`"Delete " + count + " item"`) or by gluing parts of sentences together. Word order changes between languages. Use the platform's plural/ICU format: `{count, plural, one {Delete # invoice} other {Delete # invoices}}`.
+- Give translators context: a note for ambiguous words ("Close" the dialog vs "close" the account).
+
+**Room to grow**
+- Translations run **30–40 % longer** than English (German, Finnish), and short labels can double. No fixed widths on buttons, tabs or table headers sized to English. Let text wrap or truncate with the full value available, and test with a pseudo-locale (`[Ŝåṽé çĥåñĝéš one two]`) or a long language.
+- CJK and Thai have no spaces to break on. Don't rely on word-break for layout.
+
+**Formatting** — never hand-format numbers, dates or money:
+- `Intl.NumberFormat(locale, { style: 'currency', currency })` for money: symbol position, separators and decimals vary (€1,240.00 vs 1.240,00 € vs 1 240,00 €).
+- `Intl.DateTimeFormat` for dates (12/03 is March in the UK and December in the US). Show unambiguous dates ("12 Mar 2027") where both audiences meet. `Intl.RelativeTimeFormat` for "2 days ago".
+- Units, percentages and lists (`Intl.ListFormat`: "A, B, and C" vs "A, B et C") follow the locale too.
+- The locale comes from the user's setting or the browser, not from the currency. A French user can pay in USD.
+
+**Right-to-left** (Arabic, Hebrew, Persian, Urdu):
+- `dir="rtl"` on `<html>` (or `dir="auto"` on user-generated text). Never flip with `transform: scaleX(-1)` on layout.
+- **Logical CSS properties** everywhere: `margin-inline-start` not `margin-left`, `padding-inline`, `inset-inline-end`, `text-align: start`, `border-start-start-radius`. Tailwind: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`. Physical `left`/`right` is a finding unless it means physical (a map).
+- **Mirror icons that show direction** (back/forward arrows, chevrons in breadcrumbs, "send", progress that fills, undo/redo). **Don't mirror** icons of real objects or time: clocks, play/pause media controls, checkmarks, logos, a phone, a slash.
+- Numbers stay LTR inside RTL text. Wrap mixed runs with `<bdi>` or `unicode-bidi: isolate` so "INV-1042" and phone numbers don't scramble.
+- Test with `dir="rtl"` on the root and look for things that stay stuck to the left.
+
+Find physical properties quickly:
+```bash
+grep -rnE "(margin|padding)-(left|right)|[^-](left|right):|text-align: *(left|right)|\b(ml|mr|pl|pr|left|right)-[0-9]" --include=*.{css,scss,tsx,jsx,vue,svelte,html} .
+```
 
 ## 8. Find the usual suspects
 ```bash

@@ -89,7 +89,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `responsive`, `form-ux` and the review file filter assume the web (`px`, `inputmode`, `.tsx`). React Native, SwiftUI, Jetpack Compose and Flutter projects get web advice.
 **Ships as:** platform notes per skill (points vs px, safe areas, platform input types, HIG and Material conventions where they differ), and `/ux-review` file filters for `.swift`, `.kt`, `.dart` and React Native.
 
-### Internationalisation & RTL — `planned`
+### Internationalisation & RTL — `shipped`
 **Gap:** RTL text is one word in the overflow row of `state-completeness`.
 **Ships as:** checks for logical CSS properties (`margin-inline-start`), 30–40 % text expansion, locale-aware number, date and currency formatting, mirrored icons, and strings kept out of components.
 

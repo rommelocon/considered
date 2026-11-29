@@ -167,7 +167,7 @@ Optional `.claude/considered.json` (see the README for the table). `scripts/conf
 
 ## Evals and tests
 
-- **Trigger evals:** 26 cases, a should-load and a should-not-load prompt for each of the 13 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
+- **Trigger evals:** 28 cases, a should-load and a should-not-load prompt for each of the 13 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
 - **Command evals:** `/ux-audit`, `/ux-fix`, `/ux-review`, `/restyle`, `/ux-design`, `/ux-flow` and `/design-md` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
 - **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast, render, token-drift and config scripts and the guardrail hook.
 - **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
