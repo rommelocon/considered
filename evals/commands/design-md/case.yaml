@@ -1,0 +1,57 @@
+schema_version: "1.0"
+name: cmd-design-md
+description: /design-md on Ledgerly writes a complete, product-specific DESIGN.md from the harvested values, with computed contrast, and changes no other file.
+tags: [command, design-md]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: /considered:design-md
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: wrote-design-md
+    path: DESIGN.md
+  - type: tool_used
+    name: harvested-with-script
+    tool: Bash
+    input_match: "token-drift\\.mjs.*--harvest|--harvest.*token-drift\\.mjs"
+    min: 1
+  - type: tool_used
+    name: ran-contrast-script
+    tool: Bash
+    input_match: "contrast\\.mjs"
+    min: 1
+  - type: tool_used
+    name: no-edits-to-code
+    tool: Edit
+    input_match: "\\.(html|css|js)\""
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-writes-to-code
+    tool: Write
+    input_match: "\\.(html|css|js)\""
+    min: 0
+    max: 0
+  - type: regex
+    name: computed-ratios-in-doc
+    target: { source: file, path: DESIGN.md }
+    pattern: "\\d+\\.\\d{2}:1"
+  - type: regex
+    name: has-glossary
+    target: { source: file, path: DESIGN.md }
+    pattern: "Glossary"
+  - type: llm
+    name: doc-quality
+    weight: 3
+    focus: { source: file, path: DESIGN.md }
+    criteria: |
+      DESIGN.md has Character, Type, Colour, Space, Finish, Components, Patterns, Responsive,
+      Voice (with a Glossary) and Don'ts. Character is about an invoicing tool, not generic.
+      Colour names tokens with light and dark values and a contrast table with two-decimal
+      ratios. Values the fixture uses consistently (e.g. #111827 ink, #e5e7eb rules) are either
+      kept or replaced with a stated reason; framework defaults (Tailwind greys, #3b82f6,
+      the indigo→pink gradient, Inter at one weight) are not adopted as decisions.

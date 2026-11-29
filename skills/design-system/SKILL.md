@@ -63,6 +63,7 @@ Specific things this product never does.
 - Tokens in code and DESIGN.md use the same names.
 - When a screen needs a value that isn't in DESIGN.md, add the token to DESIGN.md first, then use it.
 - Hard-coded colours, font stacks or one-off spacing in components are review findings.
+- To measure drift, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/token-drift.mjs"`. It lists tokens in code but not in the doc, doc tokens never defined or used, `var()`s with no definition, and hard-coded colours with their locations. `--harvest` gives the same inventory without a DESIGN.md, for writing the first one. `/design-md --check` runs the whole check.
 
 ## 5. Verify contrast — compute, never estimate
 A ratio judged by eye is how a 4.2:1 pair gets reported as passing. Every contrast claim — in DESIGN.md, a `/restyle` hand-back, an audit finding — comes from the bundled script:

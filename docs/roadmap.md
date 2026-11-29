@@ -41,7 +41,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `ux-auditor` already has a *fix* mode, but no command exposes it. Today you run `/ux-audit`, then ask in prose for the fixes.
 **Ships as:** a command that runs fix mode: fixes Blockers and Majors, safe Minors and Polish, returns the changes mapped to findings and lists what's left open with why.
 
-### `/design-md` — `planned`
+### `/design-md` — `shipped`
 **Gap:** the only way to create DESIGN.md on purpose is `/restyle`, which also changes your code. Teams starting a new project want the file first.
 **Ships as:** a command that harvests tokens, runs `visual-character`, and writes DESIGN.md without touching components. With `--check`, it reports drift instead: tokens in code but not in the doc, doc tokens unused in code, hard-coded values that bypass both.
 

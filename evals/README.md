@@ -48,4 +48,4 @@ Add `triggers/<skill>--should/` and `triggers/<skill>--should-not/`. Copy an exi
 node --test "scripts/test/*.test.mjs"
 ```
 
-Covers `contrast.mjs` (reference ratios, formats, OKLCH, alpha, exit codes) and `render-check.mjs` (CLI contract always; the planted Ledgerly problems when Playwright resolves from the current folder).
+Covers `contrast.mjs` (reference ratios, formats, OKLCH, alpha, exit codes), `token-drift.mjs` (each drift kind, harvest, exit codes) and `render-check.mjs` (CLI contract always; the planted Ledgerly problems when Playwright resolves from the current folder).

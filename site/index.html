@@ -175,7 +175,7 @@ footer .brand svg{width:20px;height:20px}
     <div class="hero">
       <div>
         <p class="kicker">A Claude Code plugin · <b>decided, not defaulted</b></p>
-        <h1>5 commands you type. 11 skills that <em>decide.</em></h1>
+        <h1>6 commands you type. 11 skills that <em>decide.</em></h1>
         <p class="lede">AI-built apps look alike because nobody decided anything. Considered asks who a screen is for before it's written, designs every state before it ships, and checks the diff before merge. <strong>Every decision goes into DESIGN.md</strong>, so the next session follows it too.</p>
         <div class="cta">
           <a class="btn primary" href="#install">Install the plugin</a>
@@ -209,7 +209,7 @@ footer .brand svg{width:20px;height:20px}
 
     <section id="commands" aria-labelledby="h-commands">
       <div class="sec-head">
-        <div><p class="margin">The 5 commands</p><h2 id="h-commands">You type these.</h2></div>
+        <div><p class="margin">The 6 commands</p><h2 id="h-commands">You type these.</h2></div>
         <p>Each one runs the skills it needs and returns a report in the same shape every time, so you can read it fast and act on it.</p>
       </div>
       <div class="cmds">
@@ -284,6 +284,20 @@ footer .brand svg{width:20px;height:20px}
 - Modal.tsx:17 #6366f1 bypasses token
 <span class="h">## Nice to fix</span>
 - "Submit" → "Send invite"</pre>
+        </article>
+
+        <article class="cmd">
+          <div class="cmd-name">/design-md<span>[--check]</span></div>
+          <div>
+            <p class="what">Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With <code>--check</code>, it reports where the doc and the code disagree.</p>
+            <p class="when"><b>When</b>At the start of a project, or when the doc and the code have drifted apart.</p>
+          </div>
+<pre class="out"><span class="h">## In code, not in DESIGN.md</span>
+- --radius-2   tokens.css:1
+<span class="h">## Used but never defined</span>
+- <span class="s">--muted</span>      App.tsx:2
+<span class="h">## Hard-coded values</span>
+#e5e7eb ×14 → --rule</pre>
         </article>
       </div>
     </section>

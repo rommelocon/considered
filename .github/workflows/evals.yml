@@ -63,14 +63,14 @@ jobs:
           --json evals/results/triggers.json
 
       # Commands on the Ledgerly fixture, graded against the golden lists in each case.yaml.
-      - name: Command evals (/ux-audit, /ux-review, /restyle, /ux-design)
+      - name: Command evals (all 6 commands)
         if: steps.key.outputs.skip != 'true'
         run: >
           claude plugin eval .
           --tag command --ablation none --runs 1 --threshold 0.7
           --scaffold --trust-plugin --no-publish -j 2
           --allow-tools Bash Write Edit
-          --max-cost-usd 20
+          --max-cost-usd 30
           --json evals/results/commands.json
 
       - uses: actions/upload-artifact@v4
