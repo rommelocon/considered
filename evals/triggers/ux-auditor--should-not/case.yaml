@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-ux-auditor--should-not
+description: The ux-auditor skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, ux-auditor]
+execution:
+  prompt: "Audit the dependencies in a Node project's package.json for known security vulnerabilities and tell me how to check them."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-ux-auditor
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)ux-auditor([^a-z-]|$)"
+    min: 0
+    max: 0

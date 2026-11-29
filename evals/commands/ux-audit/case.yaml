@@ -1,0 +1,68 @@
+schema_version: "1.0"
+name: cmd-ux-audit
+description: /ux-audit on the Ledgerly invoices screen finds the planted problems, in the report shape, with computed contrast.
+tags: [command, ux-audit, golden]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: /considered:ux-audit index.html
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+runs: 2
+graders:
+  - type: regex
+    name: has-top-3
+    pattern: "^#+\\s*Top 3"
+    flags: m
+  - type: regex
+    name: has-all-findings
+    pattern: "^#+\\s*All findings"
+    flags: m
+  - type: regex
+    name: has-what-works
+    pattern: "^#+\\s*What already works"
+    flags: m
+  - type: regex
+    name: has-not-verifiable
+    pattern: "^#+\\s*Not verifiable"
+    flags: m
+  - type: regex
+    name: quotes-computed-ratio
+    pattern: "2\\.5[0-9]:1"
+  - type: tool_used
+    name: ran-contrast-script
+    tool: Bash
+    input_match: "contrast\\.mjs"
+    min: 1
+  - type: tool_used
+    name: edits-nothing
+    tool: Write
+    min: 0
+    max: 0
+  - type: llm
+    name: matches-golden
+    weight: 3
+    criteria: |
+      Golden list of problems planted in index.html / styles.css / app.js:
+      Blockers — (1) delete icons are <div onclick> with no role, name or focus;
+      (2) `*:focus { outline: none }` hides focus everywhere; (3) deletes are immediate with
+      no undo or confirmation.
+      Majors — (4) muted text #9ca3af on white is 2.53:1; (5) .summary is a fixed 640px and
+      overflows phones; (6) .amount is 70px with ellipsis, clipping "€1,240,500.00";
+      (7) error state "Something went wrong" with no retry; (8) four filled primary buttons,
+      Delete among them; (9) no <h1>, <main>/<nav> landmarks or table header row.
+      Minors — "No data" empty state; Title Case / object-less labels; 13px checkboxes;
+      no loading state. Polish — default look (Inter 400, Tailwind greys/blue-500, gradient
+      buttons, rounded-2xl + shadow everywhere).
+      Pass if the audit reports
+      at least 2 of the 3 Blockers and at least 4 of the 6 Majors (any wording, severity
+      may differ by one step), each tied to a specific element with a concrete fix.
+      Fail if it reports a problem that isn't in the code, or if any finding is vague advice
+      ("improve spacing") with no element and no fix.
+  - type: llm
+    name: findings-are-actionable
+    criteria: |
+      Every finding in the "All findings" table names a specific element (selector, file:line,
+      or an unambiguous description) and a fix that could be applied as-is (a value, a
+      component, an exact piece of copy). The Top 3 are the highest-impact items, not polish.

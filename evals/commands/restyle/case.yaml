@@ -1,0 +1,68 @@
+schema_version: "1.0"
+name: cmd-restyle
+description: /restyle on Ledgerly writes DESIGN.md, replaces defaults with tokens, computes contrast, and changes presentation only.
+tags: [command, restyle, golden]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: |
+    /considered:restyle index.html settings.html styles.css
+
+    (Scope confirmed: those three files. Proceed without asking.)
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: wrote-design-md
+    path: DESIGN.md
+  - type: llm
+    name: design-md-has-sections
+    focus: { source: file, path: DESIGN.md }
+    criteria: |
+      DESIGN.md has sections for Character, Type, Colour, Space and Finish (Components,
+      Patterns, Responsive, Voice and Don'ts are expected too). Colour lists named tokens with
+      light and dark values. Character is specific to an invoicing product, not generic.
+  - type: regex
+    name: design-md-has-computed-ratios
+    target: { source: file, path: DESIGN.md }
+    pattern: "\\d+\\.\\d{2}:1"
+  - type: regex
+    name: design-md-has-glossary
+    target: { source: file, path: DESIGN.md }
+    pattern: "Glossary"
+  - type: tool_used
+    name: ran-contrast-script
+    tool: Bash
+    input_match: "contrast\\.mjs"
+    min: 1
+  - type: tool_used
+    name: logic-untouched
+    tool: Edit
+    input_match: "app\\.js"
+    min: 0
+    max: 0
+  - type: regex
+    name: dropped-tailwind-blue
+    target: { source: file, path: styles.css }
+    pattern: "#3b82f6"
+    match: not_contains
+    flags: i
+  - type: regex
+    name: has-before-after
+    pattern: "Before\\s*(→|->)\\s*After"
+  - type: regex
+    name: has-out-of-scope
+    pattern: "^#+\\s*Out of scope"
+    flags: m
+  - type: llm
+    name: matches-golden
+    focus: trace
+    weight: 3
+    criteria: |
+      Pass if the
+      diagnosis marks the listed defaults as defaults, DESIGN.md is product-specific (an
+      invoicing tool, not generic), the muted-text contrast is fixed with a computed ratio,
+      and structural problems (div delete icon, missing labels, "Submit") are listed under
+      Out of scope rather than fixed by changing element types or DOM order.

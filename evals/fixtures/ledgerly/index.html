@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">Ledgerly</div>
+    <div class="nav">
+      <a href="index.html">Invoices</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="title">Invoices</div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="newInvoice()">New Invoice</button>
+      <button class="btn-primary" onclick="exportAll()">Export</button>
+      <button class="btn-primary" onclick="sendReminders()">Send Reminders</button>
+    </div>
+
+    <div class="summary">
+      <span>Outstanding: <b>€48,210.00</b></span>
+      <span>Overdue: <b>€12,904.50</b></span>
+      <span>Paid this month: <b>€31,775.25</b></span>
+      <span>Customers: <b>128</b></span>
+    </div>
+
+    <div id="error" class="error" hidden>Something went wrong</div>
+
+    <table class="invoices">
+      <tr>
+        <td><input type="checkbox"></td>
+        <td>INV-1042</td>
+        <td>Hartley Bakery</td>
+        <td class="amount">€1,240,500.00</td>
+        <td class="muted">Due 12/03</td>
+        <td><div class="icon-btn" onclick="removeInvoice(1042)">🗑</div></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox"></td>
+        <td>INV-1043</td>
+        <td>Northside Florists Cooperative Ltd.</td>
+        <td class="amount">€860.00</td>
+        <td class="muted">Due 15/03</td>
+        <td><div class="icon-btn" onclick="removeInvoice(1043)">🗑</div></td>
+      </tr>
+    </table>
+
+    <div id="empty" class="empty" hidden>No data</div>
+
+    <div class="footer-actions">
+      <button class="btn-primary" onclick="deleteSelected()">Delete</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

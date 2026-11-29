@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-visual-character--should
+description: The visual-character skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, visual-character]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "This app looks like every other AI-generated dashboard: Inter, blue-500, gradient buttons, rounded cards. Give it a look of its own. It's an invoicing tool for small bakeries."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-visual-character
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)visual-character([^a-z-]|$)"
+    min: 1

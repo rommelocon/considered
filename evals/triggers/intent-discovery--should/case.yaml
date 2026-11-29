@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-intent-discovery--should
+description: The intent-discovery skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, intent-discovery]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "I need a new screen in this app where finance managers approve refund requests. Work out what it needs before anything gets built."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-intent-discovery
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)intent-discovery([^a-z-]|$)"
+    min: 1

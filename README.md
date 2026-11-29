@@ -59,7 +59,8 @@ considered/
 ├── commands/         restyle · ux-audit · ux-design · ux-review
 ├── agents/           ux-designer
 ├── skills/           the 11 skills, one SKILL.md each
-├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs
+├── scripts/          contrast.mjs · layout-probe.js · render-check.mjs · test/
+├── evals/            trigger + command evals on a fixture app (see evals/README.md)
 ├── assets/           mark.svg · icon.svg
 ├── site/             landing page
 ├── docs/             features · roadmap

@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-state-completeness--should-not
+description: The state-completeness skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, state-completeness]
+execution:
+  prompt: "Write a SQL migration that adds a nullable archived_at timestamp column to the invoices table."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-state-completeness
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)state-completeness([^a-z-]|$)"
+    min: 0
+    max: 0

@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-responsive--should
+description: The responsive skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, responsive]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Customers say the invoices page is unusable on their phones. Fix it."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-responsive
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)responsive([^a-z-]|$)"
+    min: 1

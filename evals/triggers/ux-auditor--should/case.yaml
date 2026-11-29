@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-ux-auditor--should
+description: The ux-auditor skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, ux-auditor]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Audit the invoices screen in index.html and give me a prioritized list of UX problems with fixes."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-ux-auditor
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)ux-auditor([^a-z-]|$)"
+    min: 1

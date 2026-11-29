@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-form-ux--should-not
+description: The form-ux skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, form-ux]
+execution:
+  prompt: "Our Python CLI parses flags with argparse. Add a --verbose flag that sets the log level to DEBUG."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-form-ux
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)form-ux([^a-z-]|$)"
+    min: 0
+    max: 0

@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-accessibility--should-not
+description: The accessibility skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, accessibility]
+execution:
+  prompt: "Write a unit test for a formatCurrency(amount, currency) function using node:test."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-accessibility
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)accessibility([^a-z-]|$)"
+    min: 0
+    max: 0

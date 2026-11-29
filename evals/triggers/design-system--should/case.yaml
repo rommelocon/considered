@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-design-system--should
+description: The design-system skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, design-system]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "We're about to build out the rest of this app's screens. Set up the design foundation every screen should follow."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-design-system
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)design-system([^a-z-]|$)"
+    min: 1

@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-ux-copy--should-not
+description: The ux-copy skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, ux-copy]
+execution:
+  prompt: "Write a git commit message for a change that adds retry logic to the payment webhook handler."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-ux-copy
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)ux-copy([^a-z-]|$)"
+    min: 0
+    max: 0

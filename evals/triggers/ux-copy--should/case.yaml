@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-ux-copy--should
+description: The ux-copy skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, ux-copy]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Rewrite the button labels, error messages and empty states in index.html and settings.html. They all feel generic."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-ux-copy
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)ux-copy([^a-z-]|$)"
+    min: 1

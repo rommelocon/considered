@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-feedback-affordance--should-not
+description: The feedback-affordance skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, feedback-affordance]
+execution:
+  prompt: "Write a Python function that retries an HTTP request with exponential backoff and jitter."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-feedback-affordance
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)feedback-affordance([^a-z-]|$)"
+    min: 0
+    max: 0

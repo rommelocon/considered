@@ -7,6 +7,7 @@ Everything Considered ships today. For what's next, see [roadmap.md](roadmap.md)
 - [Sub-agent](#sub-agent)
 - [DESIGN.md](#designmd)
 - [Severity scale](#severity-scale)
+- [Evals and tests](#evals-and-tests)
 - [Install and invocation](#install-and-invocation)
 
 ---
@@ -111,6 +112,15 @@ The same scale across every command.
 | Major | Must / should fix | Real friction or error risk, missing state |
 | Minor | Should fix | Slows or confuses |
 | Polish | Nice to fix | Works, but reads as a default |
+
+---
+
+## Evals and tests
+
+- **Trigger evals:** 22 cases, a should-load and a should-not-load prompt for each of the 11 skills. They check each skill loads from its description alone, and stays out of near-miss prompts like a CLI table or a commit message.
+- **Command evals:** `/ux-audit`, `/ux-review`, `/restyle` and `/ux-design` run on **Ledgerly**, a small fixture app with planted problems. They're graded on report shape, tool use (e.g. contrast computed with the script, no edits from review commands) and a golden list of findings.
+- **Script tests:** `node --test "scripts/test/*.test.mjs"` covers the contrast and render scripts.
+- **CI:** `.github/workflows/evals.yml` runs the script tests on every change, and the evals too when `ANTHROPIC_API_KEY` is set. See [evals/README.md](../evals/README.md).
 
 ---
 

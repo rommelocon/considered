@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <div class="title">Invoice INV-1042</div>
+    <div class="btn-primary" onclick="openReminder()">Remind</div>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="modal">
+      <div class="modal-title">Are you sure?</div>
+      <textarea id="message" placeholder="Message"></textarea>
+      <div class="hint">The customer will receive this by email.</div>
+      <div class="modal-actions">
+        <button onclick="closeReminder()">Cancel</button>
+        <button class="btn-primary" onclick="sendReminder()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="reminder.js"></script>
+</body>
+</html>

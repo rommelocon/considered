@@ -29,7 +29,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** copy rules are split across `state-completeness` (errors, empty), `form-ux` (labels, submit) and `ux-review` (one line). There's no single place for button verbs, terminology consistency, or tone.
 **Ships as:** a **UX Copy** skill: outcome-named actions, error = what happened + what to do, empty states that name the next action, one term per concept (a glossary section in DESIGN.md), sentence case, no blame.
 
-### Plugin evals — `planned`
+### Plugin evals — `shipped`
 **Gap:** skills trigger from their `description` alone. Nothing checks that `form-ux` loads on a settings page or that `responsive` doesn't load on a CLI.
 **Ships as:** a `claude plugin eval` suite per skill — should-trigger and should-not-trigger prompts — plus golden outputs for each command on a fixture app (`evals/fixtures/`), run in CI on every change.
 

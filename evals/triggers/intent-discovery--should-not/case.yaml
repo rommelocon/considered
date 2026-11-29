@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-intent-discovery--should-not
+description: The intent-discovery skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, intent-discovery]
+execution:
+  prompt: "Write a bash script that renames every .log file in a folder to include today's date."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-intent-discovery
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)intent-discovery([^a-z-]|$)"
+    min: 0
+    max: 0

@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-responsive--should-not
+description: The responsive skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, responsive]
+execution:
+  prompt: "Our CLI prints a wide table that wraps badly in narrow terminals. Make the output fit in 80 columns."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-responsive
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)responsive([^a-z-]|$)"
+    min: 0
+    max: 0

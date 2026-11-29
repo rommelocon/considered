@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">Ledgerly</div>
+    <div class="nav">
+      <a href="index.html">Invoices</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="title">Settings</div>
+    <form id="settings">
+      <div class="row">
+        <input name="company" placeholder="Company Name">
+        <input name="vat" placeholder="VAT Number">
+      </div>
+      <input name="email" type="text" placeholder="Billing Email">
+      <select name="currency">
+        <option>EUR</option><option>USD</option><option>GBP</option>
+      </select>
+      <div class="muted">Changes apply to new invoices only.</div>
+      <button class="btn-primary" type="submit">Submit</button>
+    </form>
+    <div id="form-error" class="error" hidden>Invalid input</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

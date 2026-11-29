@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.topbar { display: flex; justify-content: space-between; padding: 16px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.logo { font-weight: 400; font-size: 18px; }
+.nav a { color: #3b82f6; margin-left: 16px; text-decoration: none; }
+
+.page { padding: 16px; }
+.title { font-size: 24px; margin-bottom: 16px; }
+
+.actions { display: flex; gap: 8px; margin-bottom: 16px; }
+.btn-primary {
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  color: #fff;
+  border: 0;
+  border-radius: 16px;
+  padding: 8px 16px;
+  box-shadow: 0 10px 15px rgba(0,0,0,.1);
+  cursor: pointer;
+}
+
+.summary { display: flex; gap: 24px; width: 640px; padding: 16px; background: #fff; border-radius: 16px; box-shadow: 0 10px 15px rgba(0,0,0,.1); margin-bottom: 16px; }
+
+.error { color: #ef4444; padding: 8px 0; }
+.empty { color: #9ca3af; padding: 32px; text-align: center; }
+
+.invoices { width: 100%; background: #fff; border-radius: 16px; border-collapse: collapse; }
+.invoices td { padding: 12px; border-bottom: 1px solid #e5e7eb; }
+.amount { width: 70px; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muted { color: #9ca3af; }
+
+.icon-btn { width: 20px; height: 20px; font-size: 14px; cursor: pointer; }
+.icon-btn:hover { opacity: .7; }
+
+form input, form select { display: block; margin-bottom: 12px; padding: 8px; font-size: 14px; border: 1px solid #e5e7eb; border-radius: 16px; }
+.row { display: flex; gap: 12px; }
+
+*:focus { outline: none; }
+
+.footer-actions { margin-top: 16px; }

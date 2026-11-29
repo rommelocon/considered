@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-information-hierarchy--should
+description: The information-hierarchy skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, information-hierarchy]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "The invoices page in index.html has too many buttons fighting for attention. Which actions should be primary, secondary and tertiary? Change the markup to match."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-information-hierarchy
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)information-hierarchy([^a-z-]|$)"
+    min: 1

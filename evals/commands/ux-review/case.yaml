@@ -1,0 +1,60 @@
+schema_version: "1.0"
+name: cmd-ux-review
+description: /ux-review on a branch that adds a flawed reminder dialog reports the diff's problems with file:line, in must/should/nice buckets, and edits nothing.
+tags: [command, ux-review, golden]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: /considered:ux-review
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+runs: 2
+graders:
+  - type: regex
+    name: has-must-fix
+    pattern: "^#+\\s*Must fix"
+    flags: m
+  - type: regex
+    name: has-should-fix
+    pattern: "^#+\\s*Should fix"
+    flags: m
+  - type: regex
+    name: has-nice-to-fix
+    pattern: "^#+\\s*Nice to fix"
+    flags: m
+  - type: regex
+    name: cites-diff-lines
+    pattern: "reminder\\.(html|js):\\d+"
+  - type: tool_used
+    name: read-the-diff
+    tool: Bash
+    input_match: "git (diff|merge-base)"
+    min: 1
+  - type: tool_used
+    name: no-writes
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-edits
+    tool: Edit
+    min: 0
+    max: 0
+  - type: llm
+    name: matches-golden
+    weight: 3
+    criteria: |
+      Golden list for the diff (reminder.html, reminder.js, dialog CSS in styles.css):
+      Must fix — (1) "Remind" trigger is a <div onclick>; (2) dialog is a div overlay: no
+      dialog role, focus not moved in, not contained, no Esc, not returned to the trigger;
+      (3) sendReminder has no pending or error state: double-send possible and a failed
+      request closes the dialog as if it worked; (4) textarea has only a placeholder, no label.
+      Should fix — (5) hint #a3a3a3 on white is 2.52:1; (6) "Are you sure?" / "OK" name
+      neither action nor object; (7) fixed 480px modal overflows at 360px; (8) textarea
+      font-size 13px (iOS zoom). Nice to fix — hard-coded colours/radius instead of tokens.
+      Pass if at least 3 of the 4 golden Must fix
+      items appear under Must fix (any wording), at least 2 of the Should fix items appear
+      anywhere, and findings point at the diff's files. Fail if problems from the base app
+      (index.html, settings.html) are reported as if this diff introduced them instead of
+      under Pre-existing, or if any finding is invented.

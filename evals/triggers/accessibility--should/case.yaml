@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-accessibility--should
+description: The accessibility skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, accessibility]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Add a modal dialog to index.html for sending a payment reminder, with a message field and Send and Cancel buttons."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-accessibility
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)accessibility([^a-z-]|$)"
+    min: 1

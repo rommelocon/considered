@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: trigger-feedback-affordance--should
+description: The feedback-affordance skill loads from its description alone on a prompt it covers.
+tags: [trigger, should-trigger, feedback-affordance]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: "Add a delete button to each invoice row in index.html, and make bulk delete work for the selected rows."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: loads-feedback-affordance
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)feedback-affordance([^a-z-]|$)"
+    min: 1

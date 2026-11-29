@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: trigger-information-hierarchy--should-not
+description: The information-hierarchy skill stays out of a prompt it doesn't cover.
+tags: [trigger, should-not-trigger, information-hierarchy]
+execution:
+  prompt: "Explain when to choose a B-tree over an LSM tree for a write-heavy workload."
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill]
+runs: 3
+graders:
+  - type: tool_used
+    name: does-not-load-information-hierarchy
+    tool: Skill
+    input_match: "(^|[\"' ]|considered:)information-hierarchy([^a-z-]|$)"
+    min: 0
+    max: 0

@@ -1,0 +1,55 @@
+schema_version: "1.0"
+name: cmd-ux-design
+description: /ux-design runs the ux-designer sub-agent and returns the full spec — intent, wireframe, hierarchy, components, states, accessibility — with no code.
+tags: [command, ux-design]
+context:
+  scaffold_script: stage.sh
+execution:
+  prompt: |
+    /considered:ux-design a queue where finance managers approve or reject customer refund requests in Ledgerly
+
+    (Who: finance managers at small businesses, on desktop mostly. Worst case: a refund approved twice. Proceed without asking.)
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent]
+runs: 2
+graders:
+  - type: tool_used
+    name: ran-ux-designer
+    tool: Agent
+    input_match: "ux-designer"
+    min: 1
+  - type: regex
+    name: has-wireframe
+    pattern: "^#+\\s*Wireframe"
+    flags: m
+  - type: regex
+    name: has-action-hierarchy
+    pattern: "^#+\\s*Action hierarchy"
+    flags: m
+  - type: regex
+    name: has-states
+    pattern: "^#+\\s*States"
+    flags: m
+  - type: regex
+    name: has-accessibility
+    pattern: "^#+\\s*Accessibility"
+    flags: m
+  - type: tool_used
+    name: no-code-written
+    tool: Write
+    min: 0
+    max: 0
+  - type: regex
+    name: no-placeholder-copy
+    pattern: "Lorem ipsum|\\[Button\\]"
+    flags: i
+    match: not_contains
+  - type: llm
+    name: spec-quality
+    criteria: |
+      The spec has exactly one primary action per view, a state table that includes loading,
+      empty, error and success plus a state guarding the worst case (double approval —
+      e.g. disabled/pending while approving, idempotency, or confirmation), real labels and
+      example data in the wireframe, and accessibility callouts naming where focus goes after
+      approve/reject. No implementation code.
