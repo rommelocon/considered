@@ -21,6 +21,15 @@ description: Use whenever a UI has inputs — forms, settings, filters, checkout
 - Use the right control and keyboard: `type="email"`, `inputmode="numeric"`, `autocomplete` tokens (`name`, `email`, `street-address`, `cc-number`, `one-time-code`).
 - ≤5 options → radio buttons; more → select or combobox; binary setting → switch only when it applies immediately, checkbox when it applies on submit.
 - Don't split values the user thinks of as one (phone, date) unless a real constraint needs it.
+- **Native apps:** the same rules, with each platform's controls:
+  | Web | iOS (SwiftUI / RN) | Android (Compose / RN) | Flutter |
+  |---|---|---|---|
+  | `type` / `inputmode` | `.keyboardType(.emailAddress / .numberPad / .decimalPad)` (RN `keyboardType`) | `KeyboardOptions(keyboardType = KeyboardType.Email / Number)` | `TextInputType.emailAddress / number` |
+  | `autocomplete` | `.textContentType(.emailAddress / .oneTimeCode / .postalCode)` (RN `textContentType`) | `Modifier.semantics { contentType = … }` / autofill (RN `autoComplete`) | `autofillHints: [AutofillHints.email]` |
+  | Enter submits / moves on | `.submitLabel(.next / .done)` + `@FocusState` to move | `ImeAction.Next / Done` + `FocusRequester` | `textInputAction` + `FocusNode` |
+  | `<label>` above | a visible label above the field. Placeholder-only fields fail here too | `OutlinedTextField(label = …)` (the label stays visible as it floats) | `InputDecoration(labelText:)` |
+  | Date / time | the platform picker (`DatePicker`, `.graphical` or compact), never a hand-built one | Material `DatePicker` dialog | `showDatePicker` |
+  Secure fields (`SecureField`, `PasswordVisualTransformation`, `obscureText`) get a show/hide toggle.
 
 ## Validation
 - Validate **on blur** for format, **on submit** for everything; re-validate **on input** only once a field has shown an error (so the error clears as they fix it).

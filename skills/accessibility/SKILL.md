@@ -69,7 +69,17 @@ Screen-reader users can't see a spinner stop or a toast appear.
 - Aim for 44 × 44 on touch-first screens (`responsive`); the 24 px rule is the floor, not the goal.
 - Increase the hit area with padding or a pseudo-element, not just the icon size.
 
-## 8. What source can and can't prove
+## 8. Native apps
+Same outcomes, different APIs. Each web rule maps to:
+- **Names and roles:** SwiftUI `.accessibilityLabel` / `.accessibilityAddTraits(.isButton)`, Compose `Modifier.semantics { contentDescription; role = Role.Button }`, React Native `accessibilityLabel` + `accessibilityRole`, Flutter `Semantics(label:, button: true)`. Icon-only controls need a label, and decorative images are hidden (`.accessibilityHidden(true)`, `contentDescription = null`, `importantForAccessibility="no"`, `ExcludeSemantics`).
+- **Grouping:** a list row reads as one item (`.accessibilityElement(children: .combine)`, `Modifier.semantics(mergeDescendants = true)`, `MergeSemantics`).
+- **Announcements:** `AccessibilityNotification.Announcement`, `Modifier.semantics { liveRegion = LiveRegionMode.Polite }`, RN `AccessibilityInfo.announceForAccessibility`, Flutter `SemanticsService.announce`.
+- **Text size:** Dynamic Type (`.font(.body)`, never fixed sizes) and Android `sp` units, tested at the largest sizes with no truncated controls.
+- **Targets:** 44 × 44 pt (iOS) and 48 × 48 dp (Android).
+- **Reduced motion:** `@Environment(\.accessibilityReduceMotion)`, `Settings.Global.ANIMATOR_DURATION_SCALE` / `LocalReduceMotion`, RN `AccessibilityInfo.isReduceMotionEnabled`, Flutter `MediaQuery.disableAnimations`.
+- Test with VoiceOver and TalkBack. Their output can't be proven from source, so list it under *Not verifiable* when it hasn't been run.
+
+## 9. What source can and can't prove
 From source you can verify structure, names, roles, ARIA wiring, tabindex, focus management code, motion queries and (with the script) contrast. You **can't** verify actual tab order after CSS reordering, what a screen reader announces, or zoom/reflow without rendering. When a browser tool is available, tab through the flow and check zoom at 200 %; otherwise list those under *Not verifiable* — don't claim them.
 
 ## Checks

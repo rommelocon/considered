@@ -85,7 +85,7 @@ Status: `planned` · `in progress` · `shipped`
 **Gap:** `/restyle` hands back a table of values. A reviewer has to imagine what changed.
 **Ships as:** paired screenshots at mobile and desktop width, before and after, when a browser tool is available.
 
-### Native platforms — `planned`
+### Native platforms — `shipped`
 **Gap:** `responsive`, `form-ux` and the review file filter assume the web (`px`, `inputmode`, `.tsx`). React Native, SwiftUI, Jetpack Compose and Flutter projects get web advice.
 **Ships as:** platform notes per skill (points vs px, safe areas, platform input types, HIG and Material conventions where they differ), and `/ux-review` file filters for `.swift`, `.kt`, `.dart` and React Native.
 

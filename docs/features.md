@@ -71,7 +71,7 @@ Skills: `ux-auditor` (audit, then fix mode), plus the lenses it pulls in, `desig
 **When:** on your diff, before you merge it.
 
 - Base defaults to `git merge-base HEAD main`, falling back to `master`, then to the working-tree diff. Includes staged and unstaged changes.
-- Keeps UI files only (`.tsx .jsx .vue .svelte .astro .html .css .scss`, copy/i18n files) and reads each in full, since a missing state lives outside the changed lines.
+- Keeps UI files only: web (`.tsx .jsx .vue .svelte .astro .html .css .scss`), native (`.swift`, Compose `.kt`, Flutter `.dart`, React Native, Android layouts) and string files and reads each in full, since a missing state lives outside the changed lines.
 - Checks, in order: states, hierarchy, feedback & affordance, forms, copy (the `ux-copy` skill, string files included), accessibility (the `accessibility` skill), responsive, DESIGN.md token bypasses.
 - Reports only what the diff adds or makes worse, as **must fix / should fix / nice to fix** with `path:line`; older problems go in a short *Pre-existing* list.
 - When the diff touches layout and the screen can be rendered, runs the rendered check at 360, 375 and 1280 px. Overflow or a clipped figure that the diff introduces is a must fix.

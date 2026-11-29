@@ -14,7 +14,8 @@ allowed-tools: Bash(git diff:*), Bash(git merge-base:*), Bash(git status:*), Bas
 
 1. **Get the diff.** Base = `$ARGUMENTS` without any `--format …` flag, if given, otherwise `review.base` from the settings, otherwise `git merge-base HEAD main` (fall back to `master`, then to the working-tree diff `git diff HEAD`). Include unstaged and staged changes.
 
-2. **Drop ignored paths** (the settings' `ignore` globs: generated code, vendored UI kits), then **keep the UI files only:** components, pages, templates, styles, copy/i18n files (`.tsx .jsx .vue .svelte .astro .html .css .scss` and string files). If there are none, say "No UI in this diff" and stop.
+2. **Drop ignored paths** (the settings' `ignore` globs: generated code, vendored UI kits), then **keep the UI files only:** components, pages, templates, styles, copy/i18n files (web: `.tsx .jsx .vue .svelte .astro .html .css .scss`; native: `.swift` SwiftUI views, `.kt` Compose files (`@Composable`), `.dart` Flutter widgets, React Native `.tsx/.jsx`, plus `.xml` Android layouts and `.xcstrings`/`strings.xml`/`.arb` string files). If there are none, say "No UI in this diff" and stop.
+   For native files, apply the platform notes in `responsive`, `form-ux` and `accessibility` (points vs px, safe areas, platform input types, HIG vs Material) instead of web advice. The rendered check is web-only, so list native layout under *Not verifiable* unless a simulator screenshot is available.
 
 3. **Read each changed file in full** — a missing state lives outside the changed lines.
 

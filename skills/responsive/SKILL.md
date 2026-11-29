@@ -49,6 +49,21 @@ Overflow and clipped numbers can't be proven by reading code. Render the page at
 
 Attach or link the screenshots in the report, labelled by width. Wide content that scrolls inside its own container (a table wrapper with `overflow-x: auto`) is deliberate and isn't flagged.
 
+## Native apps (React Native, SwiftUI, Jetpack Compose, Flutter)
+The rules above hold. The units and mechanisms change:
+| Web | iOS (SwiftUI / RN) | Android (Compose / RN) | Flutter |
+|---|---|---|---|
+| CSS px | points (pt) | dp; text in **sp** so it follows the user's font size | logical pixels |
+| 360 / 375 px checks | smallest supported iPhone (375 pt wide, SE) plus Dynamic Type at the largest accessibility size | 360 dp wide plus font scale 200 % | `MediaQuery` textScaler at 2.0 |
+| `env(safe-area-inset-*)` | `.safeAreaInset`, `ignoresSafeArea` only for backgrounds | `WindowInsets` / edge-to-edge with `Modifier.windowInsetsPadding` | `SafeArea` |
+| Keyboard pushes the bottom bar | `.scrollDismissesKeyboard`, keyboard avoidance (`KeyboardAvoidingView` in RN) | `imePadding()` | `resizeToAvoidBottomInset` |
+| ≥ 44 px targets | ≥ **44 × 44 pt** (HIG) | ≥ **48 × 48 dp** (Material) | ≥ 48 × 48 (`MaterialTapTargetSize.padded`) |
+| Tab bar for ≤ 5 destinations | `TabView` at the bottom | `NavigationBar` at the bottom (≥ 600 dp wide: `NavigationRail`) | `NavigationBar` / `NavigationRail` |
+| Modals become sheets | `.sheet` with detents | `ModalBottomSheet` | `showModalBottomSheet` |
+| Back | edge-swipe back, never blocked without a reason | system Back (gesture or button) must work everywhere; `BackHandler` only to confirm data loss | `PopScope` likewise |
+- Follow the platform where HIG and Material differ (navigation placement, back, date pickers, alerts). In a cross-platform codebase, branch on platform for those few cases rather than shipping iOS patterns to Android or the other way round.
+- Test both orientations if the app doesn't lock one, and tablet widths if it ships to tablets.
+
 ## Checks
 - [ ] 360 px: no horizontal page scroll, no clipped numbers (rendered, or listed as not verifiable)
 - [ ] Every tap target ≥44 px
