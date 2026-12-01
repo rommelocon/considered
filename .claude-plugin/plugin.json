@@ -1,0 +1,19 @@
+{
+  "name": "considered",
+  "version": "2.0.0",
+  "description": "UX that was decided, not defaulted. Free edition: /ux-audit plus 6 skills Claude loads whenever it touches UI.",
+  "author": {
+    "name": "Considered"
+  },
+  "homepage": "https://github.com/rommelocon/considered",
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "ui",
+    "accessibility",
+    "audit",
+    "ux-copy",
+    "states"
+  ],
+  "icon": "assets/icon.svg"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "considered",
+  "description": "UX that was decided, not defaulted. Free edition: /ux-audit plus 6 skills Claude loads whenever it touches UI.",
+  "owner": {
+    "name": "Considered"
+  },
+  "plugins": [
+    {
+      "name": "considered",
+      "source": "./",
+      "description": "UX that was decided, not defaulted. /ux-audit plus Intent Discovery, Information Hierarchy, State Completeness, Feedback & Affordance, UX Copy and UX Auditor. Full toolkit: Considered Pro on Agensi.",
+      "version": "2.0.0"
+    }
+  ]
+}
